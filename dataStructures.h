@@ -5,9 +5,14 @@
 #ifndef L2D_H
 #define L2D_H
 
+
 #include "vector"
+#include "gegevenClasses/easy_image.h"
 #include "gegevenClasses/vector3d.h"
 
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
 class Color{
 public:
@@ -27,6 +32,9 @@ public:
     Point2D p1;
     Point2D p2;
     Color color;
+
+    double z1;
+    double z2;
 };
 
 using Lines2D = std::vector<Line2D>;
@@ -71,6 +79,40 @@ public:
 
 
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class ZBuffer : public std::vector<std::vector<double>> {
+public:
+    ZBuffer(const int width, const int height);
+
+};
+namespace img {
+    class EasyImage;
+}
+img::EasyImage drawZBufferedLines(const Lines2D &lines, const double size, Color background);
+
 
 
 #endif //L2D_H

@@ -205,6 +205,7 @@ img::Color const& img::EasyImage::operator()(unsigned int x, unsigned int y) con
 	assert(y < this->height);
 	return bitmap.at(x * height + y);
 }
+
 void img::EasyImage::draw_line(unsigned int x0, unsigned int y0, unsigned int x1, unsigned int y1, Color color)
 {
 	if (x0 >= this->width || y0 >= this->height || x1 >= this->width || y1 > this->height) {
@@ -261,6 +262,136 @@ void img::EasyImage::draw_line(unsigned int x0, unsigned int y0, unsigned int x1
 		}
 	}
 }
+
+
+void img::EasyImage::draw_zbuf_line(ZBuffer &zBuffer,
+                                    unsigned int x0,
+                                    unsigned int y0,
+                                    double z0,
+                                    unsigned int x1,
+                                    unsigned int y1,
+                                    double z1,
+                                    Color color) {
+
+    if (x0 >= this->width || y0 >= this->height || x1 >= this->width || y1 > this->height) {
+        std::stringstream ss;
+        ss << "Drawing line from (" << x0 << "," << y0 << ") to (" << x1 << "," << y1 << ") in image of width "
+           << this->width << " and height " << this->height;
+        throw std::runtime_error(ss.str());
+    }
+
+    // Ensure p0->p1 goes from left to right (or from bottom to top if perfectly vertical)
+    if ((x0 > x1) || ((x0 == x1) && (y0 > y1))) {
+        std::swap(x0, x1);
+        std::swap(y0, y1);
+
+        //als we de x en y gaan swapen, dan is het ook wel logisch dat de z coridnaat gaat ook moeten geswapts worden.
+        std::swap(z0, z1);
+    }
+
+    //we berekenen de inverse van van 1/zi
+    double inv_z0 = 1.0 / z0;
+    double inv_z1 = 1.0 / z1;
+
+    //zoals bij de draw_line functie gaan we hier ook de speciale gevallen moeten behandelen.
+    if (x0 == x1) {
+
+        // Special case for vertical line
+        int dy = y1 - y0;
+        for (int px = 0; px <= dy; px++) {
+            //de p initializeren om de waarde hiervan te berekenen.
+            double p;
+
+            //we kijken of dy gelijk is aan 0 (dus horizontaal) en op basis hiervan gaan we een waarde geven aan p.
+            if (dy == 0){
+                p = 0.0;
+            }
+            else{
+                p = (double)px/dy;
+            }
+
+            //gewoon formule toepassen van de cursus voor interpolatie. (1/zI = p/zA + (1-p)/zB)
+            double inv_z = p * inv_z0 + (1.0 - p) * inv_z1;
+
+            //als de inv_z kleiner is dan wat er in de zbuffer opgeslagen is
+            //dan moeten we dit kleuren en in de zbuffer de nieuwe waarde (inv_z) gebruiken in plaats van wat ervoor gebruikt werd.
+            if (inv_z < zBuffer[y0 + px][x0]) {
+                (*this)(x0, y0 + px) = color;
+                zBuffer[y0 + px][x0] = inv_z;
+            }
+        }
+    }
+
+    else if (y0 == y1) {
+        // Special case for horizontal line
+        int dx = x1 - x0;
+        for (int px = 0; px <= dx; px++) {
+            //we moeten hier de interpolatie berekenen (dit p is basically kijken hvl procent sta ik ver van punt A en dicht bij punt B, daarom de deling)
+            double p = (double)px / dx;
+
+            //inv_z berekenen op basis van de formule uit de cursus.
+            double inv_z = p * inv_z0 + (1.0 - p) * inv_z1;
+
+            //als de inv_z kleiner is dan wat er in de zbuffer opgeslagen is
+            //dan moeten we dit kleuren en in de zbuffer de nieuwe waarde (inv_z) gebruiken in plaats van wat ervoor gebruikt werd.
+            if (inv_z < zBuffer[y0][x0 + px]) {
+                (*this)(x0 + px, y0) = color;
+                zBuffer[y0][x0 + px] = inv_z;
+            }
+        }
+    }
+
+    else {
+        //anders als het een gewoone lijn is, dus niet vertikaal of horizontaal. (3 gevallen hierin, gewoon dezelfde als bij de gewoone draw_line funcite)
+        double m = ((double)y1 - (double)y0) / ((double)x1 - (double)x0);
+        if (-1.0 <= m && m <= 1.0) {
+            int dx = x1 - x0;
+            for (int px = 0; px <= dx; px++) {
+                // Calculate y coordinate for this x position
+                //de y cordinaat zoeken voor deze x cordinaat. hierna kunnen we de p en inc_z berekenen.
+                unsigned int y = (unsigned int)round(y0 + m * px);
+                double p = (double)px / dx;
+                double inv_z = p * inv_z0 + (1.0 - p) * inv_z1;
+
+                //adhv zbuffer kijken we of we deze pixel gaan moeten in kleuren of niet.
+                if (inv_z < zBuffer[y][x0 + px]) {
+                    (*this)(x0 + px, y) = color;
+                    zBuffer[y][x0 + px] = inv_z;
+                }
+            }
+        }
+        else if (m > 1.0) {
+            int dy = y1 - y0;
+            for (int py = 0; py <= dy; py++) {
+                //x cordinaat berekenen voor dit y cordinaat
+                unsigned int x = (unsigned int)round(x0 + (py / m));
+                double p = (double)py / dy;
+                double inv_z = p * inv_z0 + (1.0 - p) * inv_z1;
+
+                if (inv_z < zBuffer[y0 + py][x]) {
+                    (*this)(x, y0 + py) = color;
+                    zBuffer[y0 + py][x] = inv_z;
+                }
+            }
+        }
+        else if (m < -1.0) {
+            int dy = y0 - y1;
+            for (int py = 0; py <= dy; py++) {
+                unsigned int x = (unsigned int)round(x0 - (py / m));
+                double p = (double)py / dy;
+                double inv_z = (1.0 - p) * inv_z0 + p * inv_z1;
+
+                if (inv_z < zBuffer[y0 - py][x]) {
+                    (*this)(x, y0 - py) = color;
+                    zBuffer[y0 - py][x] = inv_z;
+                }
+            }
+        }
+    }
+}
+
+
+
 std::ostream& img::operator<<(std::ostream& out, EasyImage const& image)
 {
 

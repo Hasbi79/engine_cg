@@ -15,12 +15,21 @@
 
 #include "LSystem2D/LSystem2D.h"
 #include "3D-Lichamen/Lichamen.h"
+
+
+#include "../engine/ComparingPics/ImageComparator.h"
+
+
+
 using namespace std;
 
 //declaratie van de methodes
 img::EasyImage draw2DLines(const Lines2D &lines, int size, const Color &backgroundColor);
 Lines2D generate2DLines(const ini::Configuration &configuration);
 Figures3D generate3DFigures(const ini::Configuration & configuration);
+img::EasyImage drawZBufferedLines(const Lines2D &lines, const double size, Color background);
+
+
 
 img::EasyImage generate_image(const ini::Configuration &configuration)
 {
@@ -52,7 +61,22 @@ img::EasyImage generate_image(const ini::Configuration &configuration)
 
         Lines2D lines = doProjection(figures);
         return draw2DLines(lines, size, backgroundColor);
+
     }
+    if (type == "ZBufferedWireframe") {
+        Figures3D figures;
+
+        Figures3D lichaamsfiguren = Lichamen().generate3DLichamen(configuration);
+        figures.insert(figures.end(), lichaamsfiguren.begin(), lichaamsfiguren.end());
+
+        Figures3D lijntekeningen = generate3DFigures(configuration);
+        figures.insert(figures.end(), lijntekeningen.begin(), lijntekeningen.end());
+
+        Lines2D lines = doProjection(figures);
+
+        return drawZBufferedLines(lines, size, backgroundColor);
+    }
+
 
     return img::EasyImage(1,1);
 }
@@ -135,5 +159,7 @@ int main(int argc, char const* argv[])
         std::cerr << "Error: insufficient memory" << std::endl;
         retVal = 100;
     }
+    ImageComparator image_comparator("./");
+    image_comparator.compare();
     return retVal;
 }

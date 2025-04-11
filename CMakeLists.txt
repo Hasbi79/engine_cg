@@ -28,6 +28,10 @@ set(engine_sources
         LSystem2D/LSystem2D.h
         3D-Lichamen/Lichamen.cpp
         3D-Lichamen/Lichamen.h
+        Z-Buffering-lines/Zbuf.cpp
+        Z-Buffering-lines/Zbuf.h
+        ComparingPics/stb_image.h
+        ComparingPics/ImageComparator.cpp
 )
 
 ############################################################

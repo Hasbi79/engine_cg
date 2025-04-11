@@ -97,6 +97,8 @@ Lines2D doProjection(const Figures3D &figs) {
                 Line2D line;
                 line.p1 = p1;
                 line.p2 = p2;
+                line.z1 = fig.points[index1].z;  // Add Z value for first point
+                line.z2 = fig.points[index2].z;  // Add Z value for second point
                 line.color = fig.color;
 
                 lines.push_back(line);

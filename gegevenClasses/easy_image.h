@@ -20,9 +20,14 @@
 #include <stdint.h>
 #include <vector>
 #include <iostream>
+#include "../dataStructures.h"
+
+
+
 /**
  * \brief The namespace of the EasyImage class
  */
+class ZBuffer;
 namespace img
 {
 	/**
@@ -123,8 +128,10 @@ namespace img
 	/**
 	 * \brief This class implements a 'minor' image-library that supports basic operations such as setting and retrieving a pixel, and drawing a line.
 	 */
+
 	class EasyImage
 	{
+
 		public:
 			/**
 			 * \brief Default Constructor. Creates a zero-pixel image
@@ -219,6 +226,15 @@ namespace img
 			 * 	assert(y1 < getHeight())
 			 */
 			void draw_line(unsigned int x0, unsigned int y0, unsigned int x1, unsigned int y1, Color color);
+
+			void draw_zbuf_line(ZBuffer &zBuffer,
+								unsigned int x0,
+								unsigned int y0,
+								double z0,
+								unsigned int x1,
+								unsigned int y1,
+								double z1,
+								Color color);
 
 		private:
 			friend std::istream& operator>>(std::istream& in, EasyImage & image);
