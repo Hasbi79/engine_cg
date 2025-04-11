@@ -27,10 +27,10 @@
 		{
 			"backtrace" : 1,
 			"component" : "Unspecified",
-			"destination" : "C:/Users/hassa/CLionProjects/engine",
+			"destination" : "/Users/hasbi/CLionProjects/engine",
 			"paths" : 
 			[
-				"engine.exe"
+				"engine"
 			],
 			"targetId" : "engine::@6890427a1f51a3e7e1df",
 			"targetIndex" : 0,
@@ -44,7 +44,7 @@
 				"id" : "engine::@6890427a1f51a3e7e1df",
 				"index" : 0
 			},
-			"destination" : "C:/Users/hassa/CLionProjects/engine",
+			"destination" : "/Users/hasbi/CLionProjects/engine",
 			"type" : "cxxModuleBmi"
 		}
 	],

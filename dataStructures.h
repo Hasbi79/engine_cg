@@ -80,29 +80,7 @@ public:
 
 };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+//datastructuur voor zbuffer
 class ZBuffer : public std::vector<std::vector<double>> {
 public:
     ZBuffer(const int width, const int height);
@@ -111,7 +89,6 @@ public:
 namespace img {
     class EasyImage;
 }
-img::EasyImage drawZBufferedLines(const Lines2D &lines, const double size, Color background);
 
 
 

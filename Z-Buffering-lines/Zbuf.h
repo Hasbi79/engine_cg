@@ -22,6 +22,8 @@
 
 class Zbuf {
 
+    img::EasyImage drawZBufferedLines(const Lines2D &lines, const double size, Color background);
+
 };
 
 
