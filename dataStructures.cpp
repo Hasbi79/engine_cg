@@ -147,8 +147,17 @@ void Figure::eyePointHelpFunctiontoPolar(const Vector3D &point, double &theta, d
 
 
 
-
+// zbuffer init
 ZBuffer::ZBuffer(const int width, const int height) {
+    // Verify width and height are positive
+    if (width <= 0 || height <= 0) {
+        std::cerr << "Invalid ZBuffer dimensions: " << width << "x" << height << std::endl;
+        // Initialize with minimum valid size
+        this->resize(1);
+        (*this)[0].resize(1, std::numeric_limits<double>::infinity());
+        return;
+    }
+
     // Resize the vector to have 'height' rows
     this->resize(height);
 
@@ -158,72 +167,5 @@ ZBuffer::ZBuffer(const int width, const int height) {
     }
 }
 
-
-
-img::EasyImage drawZBufferedLines(const Lines2D &lines, const double size, Color background) {
-
-    double xMin = std::numeric_limits<double>::max();
-    double xMax = std::numeric_limits<double>::min();
-    double yMin = std::numeric_limits<double>::max();
-    double yMax = std::numeric_limits<double>::min();
-
-    for (const Line2D &line : lines) {
-        xMin = std::min(xMin, std::min(line.p1.x, line.p2.x));
-        xMax = std::max(xMax, std::max(line.p1.x, line.p2.x));
-        yMin = std::min(yMin, std::min(line.p1.y, line.p2.y));
-        yMax = std::max(yMax, std::max(line.p1.y, line.p2.y));
-    }
-
-    double xRange = xMax - xMin;
-    double yRange = yMax - yMin;
-    double maxRange = std::max(xRange, yRange);
-
-    int imageX = static_cast<int>(size * xRange / maxRange);
-    int imageY = static_cast<int>(size * yRange / maxRange);
-    imageX = std::max(imageX, 1);
-    imageY = std::max(imageY, 1);
-
-    img::EasyImage image(imageX, imageY);
-    for (int i = 0; i < image.get_height(); i++) {
-        for (int j = 0; j < image.get_width(); j++) {
-            image(j, i) = img::Color(
-                    background.red * 255,
-                    background.green * 255,
-                    background.blue * 255
-            );
-        }
-    }
-
-    //we initializeren de zBuffer op basis van de lengte en breedte van de image.(in pixels)
-    ZBuffer zBuffer(imageX, imageY);
-
-    double d = 0.95 * imageX / xRange;
-    double dcx = d * (xMin + xMax) / 2;
-    double dcy = d * (yMin + yMax) / 2;
-    double dx = imageX / 2 - dcx;
-    double dy = imageY / 2 - dcy;
-
-
-    for (const Line2D &line : lines) {
-
-        int x1 = static_cast<int>(d * line.p1.x + dx);
-        int y1 = static_cast<int>(d * line.p1.y + dy);
-        int x2 = static_cast<int>(d * line.p2.x + dx);
-        int y2 = static_cast<int>(d * line.p2.y + dy);
-
-
-        x1 = std::min(std::max(x1, 0), imageX - 1);
-        y1 = std::min(std::max(y1, 0), imageY - 1);
-        x2 = std::min(std::max(x2, 0), imageX - 1);
-        y2 = std::min(std::max(y2, 0), imageY - 1);
-
-        //we gebruiken hier een draw_zbuf_line functie die lijnen zal tekenen rekening houdend met de zbuffer.
-        image.draw_zbuf_line(zBuffer, x1, y1, line.z1, x2, y2, line.z2, img::Color(
-                line.color.red * 255,
-                line.color.green * 255,
-                line.color.blue * 255));
-    }
-    return image;
-}
 
 

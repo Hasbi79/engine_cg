@@ -4,8 +4,6 @@
 #include <fstream>
 #include <iostream>
 
-#include <limits>
-#include "gegevenClasses/l_parser.h"
 
 #include "dataStructures.h"
 #include "algorithm"
@@ -13,15 +11,14 @@
 #include <string>
 #include "3D-lijntekening/Projection.h"
 
-#include "LSystem2D/LSystem2D.h"
 #include "3D-Lichamen/Lichamen.h"
-
-
 #include "../engine/ComparingPics/ImageComparator.h"
 
 
 
 using namespace std;
+
+
 
 //declaratie van de methodes
 img::EasyImage draw2DLines(const Lines2D &lines, int size, const Color &backgroundColor);

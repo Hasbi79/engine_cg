@@ -7,7 +7,7 @@
 				{
 					"build" : ".",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Debug-001dbb9cb3f89dc40bb0.json",
+					"jsonFile" : "directory-.-Debug-b7163b08ecdb66786f58.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.28"
@@ -40,7 +40,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "engine::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-engine-Debug-b38210df735d1ddb97fc.json",
+					"jsonFile" : "target-engine-Debug-5b73ec8b45577409b078.json",
 					"name" : "engine",
 					"projectIndex" : 0
 				}
@@ -50,8 +50,8 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "C:/Users/hassa/CLionProjects/engine/cmake-build-debug",
-		"source" : "C:/Users/hassa/CLionProjects/engine"
+		"build" : "/Users/hasbi/CLionProjects/engine/cmake-build-debug",
+		"source" : "/Users/hasbi/CLionProjects/engine"
 	},
 	"version" : 
 	{

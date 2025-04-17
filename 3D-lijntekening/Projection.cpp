@@ -79,6 +79,9 @@ Point2D doProjection(const Vector3D &point, double d) {
     ProjectedPoint.y = (d*point.y)/-point.z;
     return ProjectedPoint;
 }
+
+
+
 Lines2D doProjection(const Figures3D &figs) {
     Lines2D lines;
 
@@ -91,15 +94,32 @@ Lines2D doProjection(const Figures3D &figs) {
                 int index1 = face.point_indexes[i];
                 int index2 = face.point_indexes[(i + 1) % n]; // sluit het vlak
 
-                Point2D p1 = doProjection(fig.points[index1], 1.0);
-                Point2D p2 = doProjection(fig.points[index2], 1.0);
+                // Add bounds checking
+                if (index1 >= fig.points.size() || index2 >= fig.points.size()) {
+                    std::cerr << "Error: Point index out of range" << std::endl;
+                    continue;
+                }
+
+                const Vector3D &point1 = fig.points[index1];
+                const Vector3D &point2 = fig.points[index2];
+
+                Point2D p1 = doProjection(point1, 1.0);
+                Point2D p2 = doProjection(point2, 1.0);
 
                 Line2D line;
                 line.p1 = p1;
                 line.p2 = p2;
-                line.z1 = fig.points[index1].z;  // Add Z value for first point
-                line.z2 = fig.points[index2].z;  // Add Z value for second point
                 line.color = fig.color;
+
+                // IMPORTANT: Set the z values correctly for Z-buffering
+                line.z1 = -point1.z;  // Negative z because we're looking down negative z-axis
+                line.z2 = -point2.z;
+
+                // Add debug info
+//                std::cout << "Projected line: ("
+//                          << p1.x << "," << p1.y << "," << line.z1 << ") to ("
+//                          << p2.x << "," << p2.y << "," << line.z2 << ") with color: R="
+//                          << line.color.red << ", G=" << line.color.green << ", B=" << line.color.blue << std::endl;
 
                 lines.push_back(line);
             }
