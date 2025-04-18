@@ -265,153 +265,97 @@ void img::EasyImage::draw_line(unsigned int x0, unsigned int y0, unsigned int x1
 
 // gemaakt met ai
 void img::EasyImage::draw_zbuf_line(ZBuffer &zBuffer,
-                                    unsigned int x0,
-                                    unsigned int y0,
-                                    double z0,
-                                    unsigned int x1,
-                                    unsigned int y1,
-                                    double z1,
-                                    Color color) {
-
-
-    // First, get the actual dimensions
-    if (zBuffer.empty() || zBuffer[0].empty()) {
-        std::cerr << "Empty ZBuffer, cannot draw line" << std::endl;
-        return;
+                                   unsigned int x0,
+                                   unsigned int y0,
+                                   double z0,
+                                   unsigned int x1,
+                                   unsigned int y1,
+                                   double z1,
+                                   Color color) {
+    // Bounds checking
+    if (x0 >= this->width || y0 >= this->height || x1 >= this->width || y1 >= this->height) {
+        std::stringstream ss;
+        ss << "Drawing line from (" << x0 << "," << y0 << ") to (" << x1 << "," << y1 << ") in image of width "
+           << this->width << " and height " << this->height;
+        throw std::runtime_error(ss.str());
     }
 
-    unsigned int buffer_height = zBuffer.size();
-    unsigned int buffer_width = zBuffer[0].size();
-
-    // Do bounds checking before ANY operation
-    if (y0 >= buffer_height || y1 >= buffer_height ||
-        x0 >= buffer_width || x1 >= buffer_width) {
-        std::cerr << "Line coordinates out of bounds: ("
-                  << x0 << "," << y0 << ") to (" << x1 << "," << y1
-                  << ") in " << buffer_width << "x" << buffer_height << " buffer" << std::endl;
-        return;
-    }
-
-    // Ensure p0->p1 goes from left to right (or from bottom to top if perfectly vertical)
-    if ((x0 > x1) || ((x0 == x1) && (y0 > y1))) {
-        std::swap(x0, x1);
-        std::swap(y0, y1);
-        std::swap(z0, z1);
-    }
-
+    // Calculate inverse z values for better interpolation
     double inv_z0 = 1.0 / z0;
     double inv_z1 = 1.0 / z1;
 
-    // Special case for vertical line
-    if (x0 == x1) {
-        int dy = y1 - y0;
-        for (int px = 0; px <= dy; px++) {
-            // Safety check inside the loop
-            unsigned int y = y0 + px;
-            if (y >= buffer_height) {
-                break;  // Stop if we've gone out of bounds
+    // Convert to signed ints for safer calculations
+    int ix0 = static_cast<int>(x0);
+    int iy0 = static_cast<int>(y0);
+    int ix1 = static_cast<int>(x1);
+    int iy1 = static_cast<int>(y1);
+
+    // Calculate deltas
+    int dx = std::abs(ix1 - ix0);
+    int dy = std::abs(iy1 - iy0);
+
+    // Determine step direction
+    int sx = (ix0 < ix1) ? 1 : -1;
+    int sy = (iy0 < iy1) ? 1 : -1;
+
+    // Initial error term
+    int err = dx - dy;
+
+    // Use Bresenham's algorithm to ensure all pixels are drawn
+    while (true) {
+        // If we're within bounds
+        if (ix0 >= 0 && ix0 < static_cast<int>(this->width) &&
+            iy0 >= 0 && iy0 < static_cast<int>(this->height)) {
+
+            // Calculate interpolation factor
+            double p;
+            if (dx > dy) {
+                // Primarily horizontal line
+                p = (dx == 0) ? 0.0 : std::abs(static_cast<double>(ix0 - x0) / static_cast<double>(ix1 - x0));
+            } else {
+                // Primarily vertical line
+                p = (dy == 0) ? 0.0 : std::abs(static_cast<double>(iy0 - y0) / static_cast<double>(iy1 - y0));
             }
 
-            double p = (dy == 0) ? 0.0 : (double)px/dy;
-            double inv_z = p * inv_z0 + (1.0 - p) * inv_z1;
-
-            if (inv_z < zBuffer[y][x0]) {
-                (*this)(x0, y) = color;
-                zBuffer[y][x0] = inv_z;
-            }
-        }
-    }
-        // Special case for horizontal line
-    else if (y0 == y1) {
-        int dx = x1 - x0;
-        for (int px = 0; px <= dx; px++) {
-            // Safety check inside the loop
-            unsigned int x = x0 + px;
-            if (x >= buffer_width) {
-                break;  // Stop if we've gone out of bounds
+            // Handle possible NaN or inf
+            if (std::isnan(p) || std::isinf(p)) {
+                p = 0.0;
             }
 
-            double p = (double)px / dx;
-            double inv_z = p * inv_z0 + (1.0 - p) * inv_z1;
-
-            if (inv_z < zBuffer[y0][x]) {
-                (*this)(x, y0) = color;
-                zBuffer[y0][x] = inv_z;
+            // Interpolate 1/z (handle the case where points were swapped)
+            double inv_z;
+            if ((ix0 == ix1 && iy0 == iy1) || (sx * sy < 0)) {
+                // Points are the same or we're moving in opposite directions
+                inv_z = (1.0 - p) * inv_z0 + p * inv_z1;
+            } else {
+                // Normal case
+                inv_z = p * inv_z1 + (1.0 - p) * inv_z0;
             }
-        }
-    }
-        // General case for non-vertical, non-horizontal lines
-    else {
-        double m = ((double)y1 - (double)y0) / ((double)x1 - (double)x0);
 
-        // Low slope line (-1 <= m <= 1)
-        if (-1.0 <= m && m <= 1.0) {
-            int dx = x1 - x0;
-            for (int px = 0; px <= dx; px++) {
-                unsigned int x = x0 + px;
-                unsigned int y = (unsigned int)round(y0 + m * px);
-
-                // Safety check inside the loop
-                if (x >= buffer_width || y >= buffer_height) {
-                    continue;  // Skip this pixel
-                }
-
-                double p = (double)px / dx;
-                double inv_z = p * inv_z0 + (1.0 - p) * inv_z1;
-
-                if (inv_z < zBuffer[y][x]) {
-                    (*this)(x, y) = color;
-                    zBuffer[y][x] = inv_z;
-                }
+            // Z-buffer check
+            if (inv_z > 1.0 / zBuffer[iy0][ix0]) {
+                (*this)(ix0, iy0) = color;
+                zBuffer[iy0][ix0] = 1.0 / inv_z;
             }
         }
-            // High positive slope (m > 1)
-        else if (m > 1.0) {
-            int dy = y1 - y0;
-            for (int py = 0; py <= dy; py++) {
-                unsigned int y = y0 + py;
-                unsigned int x = (unsigned int)round(x0 + (py / m));
 
-                // Safety check inside the loop
-                if (x >= buffer_width || y >= buffer_height) {
-                    continue;  // Skip this pixel
-                }
-
-                double p = (double)py / dy;
-                double inv_z = p * inv_z0 + (1.0 - p) * inv_z1;
-
-                if (inv_z < zBuffer[y][x]) {
-                    (*this)(x, y) = color;
-                    zBuffer[y][x] = inv_z;
-                }
-            }
+        // Exit condition
+        if (ix0 == ix1 && iy0 == iy1) {
+            break;
         }
-            // High negative slope (m < -1)
-        else if (m < -1.0) {
-            int dy = y0 - y1;
-            for (int py = 0; py <= dy; py++) {
-                unsigned int y = y0 - py;
-                unsigned int x = (unsigned int)round(x0 - (py / m));
 
-                // Safety check inside the loop
-                if (x >= buffer_width || y >= buffer_height) {
-                    continue;  // Skip this pixel
-                }
-
-                double p = (double)py / dy;
-                double inv_z = (1.0 - p) * inv_z0 + p * inv_z1;
-
-                if (inv_z < zBuffer[y][x]) {
-                    (*this)(x, y) = color;
-                    zBuffer[y][x] = inv_z;
-                }
-            }
+        // Update error term and coordinates
+        int e2 = 2 * err;
+        if (e2 > -dy) {
+            err -= dy;
+            ix0 += sx;
+        }
+        if (e2 < dx) {
+            err += dx;
+            iy0 += sy;
         }
     }
 }
-
-
-
 
 
 std::ostream& img::operator<<(std::ostream& out, EasyImage const& image)

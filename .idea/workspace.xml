@@ -29,18 +29,17 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4944a902-7c8e-494a-b8d5-d0e12b7fcaa5" name="Changes" comment="opdelen van driehoek slide 6 done">
+    <list default="true" id="4944a902-7c8e-494a-b8d5-d0e12b7fcaa5" name="Changes" comment="niks">
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_11_04_2025,_02_55_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_11_04_2025__02_55__Changes_1.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/3D-lijntekening/Projection.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/3D-lijntekening/Projection.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Z-Buffering-lines/Zbuf.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Z-Buffering-lines/Zbuf.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Z-Buffering-lines/Zbuf.h" beforeDir="false" afterPath="$PROJECT_DIR$/Z-Buffering-lines/Zbuf.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/cache-v2-924886d4e3a5b015bd30.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/cmakeFiles-v1-71e0130fc10e0974820f.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/codemodel-v2-579d540ea2369d994d08.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/directory-.-Debug-001dbb9cb3f89dc40bb0.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/index-2025-04-11T00-28-20-0151.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/target-engine-Debug-b38210df735d1ddb97fc.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/toolchains-v1-e35c2bdc62c44a5e761f.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/cache-v2-142c96a2e5c558bacdd1.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/cmakeFiles-v1-e874c05f59f242d3df46.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/codemodel-v2-972fdf1d602c42473be9.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/directory-.-Debug-b7163b08ecdb66786f58.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/index-2025-04-11T00-57-16-0024.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/target-engine-Debug-5b73ec8b45577409b078.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/toolchains-v1-73ba5002afb33725fe0c.json" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/.ninja_deps" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/.ninja_deps" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/.ninja_log" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/.ninja_log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeCache.txt" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeCache.txt" afterDir="false" />
@@ -48,34 +47,59 @@
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CMakeCXXCompiler.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CMakeCXXCompiler.cmake" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CMakeDetermineCompilerABI_C.bin" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CMakeDetermineCompilerABI_C.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CMakeDetermineCompilerABI_CXX.bin" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CMakeDetermineCompilerABI_CXX.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CMakeRCCompiler.cmake" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CMakeSystem.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CMakeSystem.cmake" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CompilerIdC/a.exe" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CompilerIdCXX/a.exe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CompilerIdC/CMakeCCompilerId.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.30.5/CompilerIdCXX/CMakeCXXCompilerId.o" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/CMakeConfigureLog.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/CMakeConfigureLog.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/TargetDirectories.txt" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/TargetDirectories.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-Debug-log.txt" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-Debug-log.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-environment.txt" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-environment.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/3D-Lichamen/Lichamen.cpp.obj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/3D-lijntekening/Projection.cpp.obj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/ComparingPics/ImageComparator.cpp.obj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/LSystem2D/LSystem2D.cpp.obj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/Z-Buffering-lines/Zbuf.cpp.obj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/dataStructures.cpp.obj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/engine.cc.obj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/gegevenClasses/easy_image.cc.obj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/gegevenClasses/ini_configuration.cc.obj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/gegevenClasses/l_parser.cc.obj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/gegevenClasses/vector3d.cc.obj" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/3D-Lichamen/Lichamen.cpp.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/3D-lijntekening/Projection.cpp.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/ComparingPics/ImageComparator.cpp.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/LSystem2D/LSystem2D.cpp.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/Z-Buffering-lines/Zbuf.cpp.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/dataStructures.cpp.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/engine.cc.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/gegevenClasses/easy_image.cc.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/gegevenClasses/ini_configuration.cc.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/gegevenClasses/l_parser.cc.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/gegevenClasses/vector3d.cc.o" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/rules.ninja" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/rules.ninja" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/Testing/Temporary/LastTest.log" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/Testing/Temporary/LastTest.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/build.ninja" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/build.ninja" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cmake-build-debug/cmake_install.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/cmake_install.cmake" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/engine" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/engine" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/engine" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/engine.exe" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/engine.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dataStructures.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/dataStructures.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dataStructures.h" beforeDir="false" afterPath="$PROJECT_DIR$/dataStructures.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/engine.cc" beforeDir="false" afterPath="$PROJECT_DIR$/engine.cc" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/gegevenClasses/easy_image.cc" beforeDir="false" afterPath="$PROJECT_DIR$/gegevenClasses/easy_image.cc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes001.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes001.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes002.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes002.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes003.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes003.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes004.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes004.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes005.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes005.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes006.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes006.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes007.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes007.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes008.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes008.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes009.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes009.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes010.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes010.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes011.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes011.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes012.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes012.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes013.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes013.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes014.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes014.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes015.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes015.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes016.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes016.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes017.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes017.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes018.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes018.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes019.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes019.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes020.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes020.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes021.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes021.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes022.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes022.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes023.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes023.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes024.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes024.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes025.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes025.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes026.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes026.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes027.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes027.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes028.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes028.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes029.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes029.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes030.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes030.bmp" afterDir="false" />
@@ -85,15 +109,74 @@
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes034.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes034.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes035.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes035.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes036.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes036.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes043.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes043.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes044.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes044.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes045.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes045.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes046.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes046.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes047.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes047.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes048.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes048.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes049.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes049.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes050.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes050.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes051.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes051.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes052.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes052.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes053.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes053.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes054.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes054.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes055.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes055.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes056.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes056.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes057.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes057.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes058.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes058.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes059.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes059.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes060.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes060.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes061.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes061.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes062.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes062.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes063.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes063.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes064.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes064.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes065.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes065.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes066.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes066.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes067.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes067.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes068.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes068.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes069.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes069.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes070.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes070.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes071.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes071.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes072.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes072.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes073.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes073.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes074.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes074.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes075.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes075.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes076.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes076.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes077.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes077.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes078.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes078.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes079.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes079.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes080.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes080.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes081.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes081.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes082.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes082.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes083.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes083.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes084.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes084.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes085.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes085.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes086.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes086.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes087.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes087.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes088.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes088.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes089.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes089.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes090.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes090.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes091.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes091.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes092.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes092.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes093.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes093.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes094.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes094.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes095.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes095.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes096.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes096.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes097.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes097.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes098.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes098.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes099.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes099.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes100.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes100.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes101.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes101.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes102.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes102.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes103.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes103.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes104.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes104.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes105.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes105.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes106.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes106.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes107.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes107.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes108.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes108.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes109.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes109.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes110.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes110.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes111.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes111.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes112.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes112.bmp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes113.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes113.bmp" afterDir="false" />
@@ -126,8 +209,8 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;git@github.com:Hasbi79/engine.git&quot;,
-    &quot;accountId&quot;: &quot;ee487b4e-fd70-422c-a30d-a79362f42fb9&quot;
+    &quot;url&quot;: &quot;https://github.com/Hasbi79/engine.git&quot;,
+    &quot;accountId&quot;: &quot;02b89b65-8ba2-4543-81dd-28cc6502a048&quot;
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
@@ -149,36 +232,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "C/C++ File.engine.cc.executor": "Run",
-    "CMake Application.engine.executor": "Run",
-    "RunOnceActivity.RadMigrateCodeStyle": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.west.config.association.type.startup.service": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "cf.first.check.clang-format": "false",
-    "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "/Users/hasbi/CLionProjects/engine/ini/2DL-systemen",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.lookFeel",
-    "structure.view.defaults.are.configured": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;C/C++ File.engine.cc.executor&quot;: &quot;Run&quot;,
+    &quot;CMake Application.engine.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.west.config.association.type.startup.service&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/hasbi/CLionProjects/engine/ini/2DL-systemen&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;structure.view.defaults.are.configured&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
-      "PLAIN_TEXT"
+  &quot;keyToStringList&quot;: {
+    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
+      &quot;PLAIN_TEXT&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/ini/2DL-systemen" />
@@ -260,6 +343,9 @@
       <workItem from="1744300160655" duration="16955000" />
       <workItem from="1744333174680" duration="563000" />
       <workItem from="1744365836230" duration="3752000" />
+      <workItem from="1744893933856" duration="5000" />
+      <workItem from="1744893965834" duration="14201000" />
+      <workItem from="1744976471766" duration="2764000" />
     </task>
     <task id="LOCAL-00001" summary="opdelen van driehoek slide 6 done">
       <option name="closed" value="true" />
@@ -282,6 +368,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="opdelen van driehoek slide 6 done" />
-    <option name="LAST_COMMIT_MESSAGE" value="opdelen van driehoek slide 6 done" />
+    <MESSAGE value="niks" />
+    <option name="LAST_COMMIT_MESSAGE" value="niks" />
   </component>
 </project>

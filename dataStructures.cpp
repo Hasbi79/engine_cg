@@ -159,7 +159,7 @@ ZBuffer::ZBuffer(const int width, const int height) {
     }
 
     // Resize the vector to have 'height' rows
-    this->resize(height);
+    this->resize(height); // heigtt is aantal rijen width kolom
 
     // For each row, create a vector of 'width' elements initialized to +infinity
     for (int i = 0; i < height; i++) {
