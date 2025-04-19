@@ -3,6 +3,8 @@
 //
 
 #include "Lichamen.h"
+
+#include <algorithm>
 #include <complex>
 
 #ifndef M_PI
@@ -410,4 +412,27 @@ Figure Lichamen::createTorus(const double r, const double R, const int n, const 
     }
 
     return torus;
+}
+
+std::vector<Face> Lichamen::triangulatie(const Face &face) {
+
+    std::vector<Face> result;
+    // als het meer dan 3 vlaken bevat verdeel in drihoekn
+    if (face.point_indexes.size() > 3) {
+        // ga door de point indexen
+        for (int i = 1; i < face.point_indexes.size()-1; i++) {
+            //drihoek 1 2 3
+            int p0  = face.point_indexes[0];     // het eerste punt van het vlak (blijft altijd hetzelfde)
+            int pi  = face.point_indexes[i];     // dit is het huidige punt dat we verbinden
+            int pi1 = face.point_indexes[i + 1]; // dit is het volgende punt waarmee we een driehoek maken
+
+            Face new_face;
+            new_face.point_indexes = {p0,pi,pi1};
+            result.push_back(new_face);
+        }
+    }
+    else {
+        result.push_back(face);
+    }
+    return result;
 }

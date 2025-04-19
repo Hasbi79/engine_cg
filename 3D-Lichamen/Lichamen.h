@@ -27,6 +27,7 @@ public:
     Figure createCone(const int n, const double h);
     Figure createCylinder(const int n, const double h);
     Figure createTorus(const double r, const double R, const int n, const int m);
+    std::vector<Face> triangulatie(const Face& face);
 
 
 };
