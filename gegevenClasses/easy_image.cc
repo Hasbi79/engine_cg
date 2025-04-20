@@ -357,6 +357,122 @@ void img::EasyImage::draw_zbuf_line(ZBuffer &zBuffer,
     }
 }
 
+void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer,
+                                     const Vector3D &A,
+                                     const Vector3D &B,
+                                     const Vector3D &C,
+                                     double d,
+                                     double dx,
+                                     double dy,
+                                     Color color) {
+
+
+    // 1) Project the 3D points to 2D screen coordinates
+    Point2D projA{(d * A.x) / -A.z + dx, (d * A.y) / -A.z + dy};
+    Point2D projB{(d * B.x) / -B.z + dx, (d * B.y) / -B.z + dy};
+    Point2D projC{(d * C.x) / -C.z + dx, (d * C.y) / -C.z + dy};
+
+    // 2) Find the bounding box of the triangle
+    // Calculate integer min/max y values with appropriate rounding
+    int Ymin = std::floor(std::min({projA.y, projB.y, projC.y}) + 0.5);
+    int Ymax = std::ceil(std::max({projA.y, projB.y, projC.y}) - 0.5);
+
+
+
+
+
+    // Check if the triangle is degenerate (line or point)
+    if (Ymin > Ymax) return;
+
+    // 3) For each scanline
+    for (int y = Ymin; y <= Ymax; ++y) {
+        // Values to track intersection with each edge
+        double xL_AB = std::numeric_limits<double>::infinity();
+        double xL_AC = std::numeric_limits<double>::infinity();
+        double xL_BC = std::numeric_limits<double>::infinity();
+        double xR_AB = -std::numeric_limits<double>::infinity();
+        double xR_AC = -std::numeric_limits<double>::infinity();
+        double xR_BC = -std::numeric_limits<double>::infinity();
+
+        // Check edge AB
+        if ((y - projA.y) * (y - projB.y) <= 0 && projA.y != projB.y) {
+            double t = (y - projB.y) / (projA.y - projB.y);
+            double x = projB.x + t * (projA.x - projB.x);
+            // in theorie xl(pq) en xr(pq) = xi
+            xL_AB = x;
+            xR_AB = x;
+        }
+
+        // Check edge AC
+        if ((y - projA.y) * (y - projC.y) <= 0 && projA.y != projC.y) {
+            double t = (y - projC.y) / (projA.y - projC.y);
+            double x = projC.x + t * (projA.x - projC.x);
+            xL_AC = x;
+            xR_AC = x;
+        }
+
+        // Check edge BC
+        if ((y - projB.y) * (y - projC.y) <= 0 && projB.y != projC.y) {
+            double t = (y - projC.y) / (projB.y - projC.y);
+            double x = projC.x + t * (projB.x - projC.x);
+            xL_BC = x;
+            xR_BC = x;
+        }
+
+        // Eerst afronden met std::round(), daarna casten naar int
+        // Bereken de uiteindelijke xL en xR voor de scanlijn
+        int xL = static_cast<int>(std::round(std::min({xL_AB, xL_AC, xL_BC}) + 0.5));
+        int xR = static_cast<int>(std::round(std::max({xR_AB, xR_AC, xR_BC}) - 0.5));
+
+
+        //G cordinaten berekenen
+        double xG = (projA.x + projB.x + projC.x)/3.0;
+        double yG = (projA.y + projB.y + projC.y)/3.0;
+
+        //1/z waarde bij G berekenen
+        double invZA = 1.0/A.z;
+        double invZB = 1.0/B.z;
+        double invZC = 1.0/C.z;
+        double invZG = (invZA + invZB + invZC)/3.0;
+
+        // Bereken de vectoren AB en AC
+        Vector3D AB = B - A;
+        Vector3D AC = C - A;
+
+        // Bereken de normaalvector w door het kruisproduct van AB en AC
+        Vector3D w;
+        w.x = AB.y * AC.z - AB.z * AC.y;
+        w.y = AB.z * AC.x - AB.x * AC.z;
+        w.z = AB.x * AC.y - AB.y * AC.x;
+
+        // Bereken de waarde van k
+        double k = w.x * A.x + w.y * A.y + w.z * A.z;
+
+        // Bereken dz/dx en dz/dy
+        double dzdx = w.x / (-d * k);
+        double dzdy = w.y / (-d * k);
+
+        for (int x = xL; x <= xR; x++) {
+            // Skip if outside image boundaries
+            if (x < 0 || x >= width || y < 0 || y >= height) {
+                continue;
+            }
+
+            // Calculate 1/z at pixel (x,y)
+            double oneOverZ = 1.0001 * invZG + (x - xG) * dzdx + (y - yG) * dzdy;
+
+            // Z-buffer check: if this pixel is closer (larger 1/z value)
+            if (oneOverZ <  zBuffer[y][x]) {
+                // Update Z-buffer and set pixel color
+                zBuffer[y][x] = oneOverZ;
+                (*this)(x, y) = color;
+            }
+        }
+
+    }
+
+}
+
 
 std::ostream& img::operator<<(std::ostream& out, EasyImage const& image)
 {

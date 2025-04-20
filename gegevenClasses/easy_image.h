@@ -21,7 +21,8 @@
 #include <vector>
 #include <iostream>
 #include "../dataStructures.h"
-
+#include "../gegevenClasses/easy_image.h"
+#include "../gegevenClasses/vector3d.h"
 
 
 /**
@@ -235,8 +236,11 @@ namespace img
 								unsigned int y1,
 								double z1,
 								Color color);
+            void draw_zbuf_triag(ZBuffer &zBuffer,
+                                       const Vector3D &A, const Vector3D &B, const Vector3D &C,
+                                       double d, double dx, double dy, Color color) ;
 
-		private:
+        private:
 			friend std::istream& operator>>(std::istream& in, EasyImage & image);
 			/**
 			 * \brief the width of the image

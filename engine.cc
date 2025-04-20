@@ -12,7 +12,6 @@
 #include "3D-lijntekening/Projection.h"
 
 #include "3D-Lichamen/Lichamen.h"
-#include "../engine/ComparingPics/ImageComparator.h"
 
 
 
@@ -25,8 +24,7 @@ img::EasyImage draw2DLines(const Lines2D &lines, int size, const Color &backgrou
 Lines2D generate2DLines(const ini::Configuration &configuration);
 Figures3D generate3DFigures(const ini::Configuration & configuration);
 img::EasyImage drawZBufferedLines(const Lines2D &lines, const double size, Color background);
-img::EasyImage drawZBufferedTriangles(const Figures3D &figures, const double size, Color background);
-
+img::EasyImage drawZBufferedTriangles(Figures3D &figuren, const Lines2D &lines, const double size, Color background);
 
 
 img::EasyImage generate_image(const ini::Configuration &configuration)
@@ -83,8 +81,8 @@ img::EasyImage generate_image(const ini::Configuration &configuration)
         Figures3D lijntekeningen = generate3DFigures(configuration);
         figures.insert(figures.end(), lijntekeningen.begin(), lijntekeningen.end());
 
-
-        return drawZBufferedTriangles(figures, size, backgroundColor);
+        Lines2D lines = doProjection(figures);
+        return drawZBufferedTriangles(figures, lines, size, backgroundColor);
     }
 
 
@@ -169,7 +167,7 @@ int main(int argc, char const* argv[])
         std::cerr << "Error: insufficient memory" << std::endl;
         retVal = 100;
     }
-    ImageComparator image_comparator("./");
-    image_comparator.compare();
+//    ImageComparator image_comparator("./");
+//    image_comparator.compare();
     return retVal;
 }
