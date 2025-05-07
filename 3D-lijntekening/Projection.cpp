@@ -32,7 +32,7 @@ Figures3D generate3DFigures(const ini::Configuration & configuration) {
         lineColor.green = colorValues[1];
         lineColor.blue = colorValues[2];
 
-        figure.color = lineColor;
+        figure.ambientReflection = lineColor;
         int nrPoints = configuration[figureName]["nrPoints"].as_int_or_die();
         for (int pointIndex = 0; pointIndex < nrPoints; pointIndex++) {
 

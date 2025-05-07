@@ -32,6 +32,8 @@ set(engine_sources
         Z-Buffering-lines/Zbuf.h
         ComparingPics/stb_image.h
         ComparingPics/ImageComparator.cpp
+        Fractalen/Fractaal.cpp
+        Fractalen/Fractaal.h
 )
 
 ############################################################

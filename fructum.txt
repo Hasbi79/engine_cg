@@ -1,0 +1,65 @@
+🔷 1. Model-space → Objectruimte
+	•	Elk object heeft zijn eigen lokale coördinaten
+	•	Bijvoorbeeld: een kubus in (0,0,0) tot (1,1,1)
+
+⸻
+
+🔷 2. World-space transformatie
+
+Zet objecten op hun juiste plek in de wereld
+
+	•	Toevoegen van schaling, rotatie, translatie
+	•	Elk object krijgt zo zijn positie/oriëntatie in de 3D-wereld
+
+⸻
+
+🔷 3. Camera-instellingen (Eye):
+
+Hier gebruik je bolcoördinaten (r, θ, φ) om de camera te plaatsen
+
+	•	Bereken Eye-positie in 3D
+	•	Kies een Center-punt waar de camera naartoe kijkt
+
+⸻
+
+🔷 4. Transformatie naar Eye-space
+
+Zet de wereld in het camerasysteem
+
+	•	Doe:
+	•	Translatie: camera komt op (0,0,0)
+	•	Rotatie: camera kijkt langs negatieve z-as
+	•	Nu zit alles in Eye-coördinaten
+
+⸻
+
+🔷 5. Frustum-clipping (de 6 vlakken)
+
+Clip alles dat buiten het zichtvolume valt:
+
+	•	Near plane
+	•	Far plane
+	•	Left / Right
+	•	Top / Bottom
+
+📌 Enkel overblijvende driehoeken of stukken ervan gaan verder
+
+⸻
+
+🔷 6. Perspectiefprojectie
+
+Zet 3D-punten om naar 2D-coördinaten op een projectievlak op z = -d
+Gebruik:
+
+🔷 7. Viewport-mapping
+
+Zet de projectiecoördinaten om naar pixelcoördinaten op je scherm
+
+	•	Schaal alles naar schermresolutie
+	•	Centreer indien nodig
+
+⸻
+
+🔷 8. Z-buffering / rasterisatie
+
+Teken lijnen, driehoeken, kleuren pixels, houd rekening met diepte

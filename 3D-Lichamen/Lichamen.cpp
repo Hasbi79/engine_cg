@@ -27,36 +27,39 @@ Figures3D Lichamen::generate3DLichamen(const ini::Configuration &configuration) 
             continue;
         }
         Figure figure;
-        if (type == "Cube") {
-            figure = createCube();
-        } else if (type == "Tetrahedron") {
-            figure = createTetrahedron();
-        } else if (type == "Octahedron") {
-            figure = createOctahedron();
-        } else if (type == "Icosahedron") {
-            figure = createIcosahedron();
-        } else if (type == "Dodecahedron") {
-            figure = createDodecahedron();
-        } else if (type == "Sphere") {
-            int n = configuration[figureName]["n"].as_int_or_die();
-            figure = createSphere(n);
-        } else if (type == "Cone") {
-            int n = configuration[figureName]["n"].as_int_or_die();
-            double h = configuration[figureName]["height"].as_double_or_die();
-            figure = createCone(n, h);
-        } else if (type == "Cylinder") {
-            int n = configuration[figureName]["n"].as_int_or_die();
-            double h = configuration[figureName]["height"].as_double_or_die();
-            figure = createCylinder(n, h);
-        } else if (type == "Torus") {
-            double r = configuration[figureName]["r"].as_double_or_die();
-            double R = configuration[figureName]["R"].as_double_or_die();
-            int n = configuration[figureName]["n"].as_int_or_die();
-            int m = configuration[figureName]["m"].as_int_or_die();
-            figure = createTorus(r, R, n, m);
+        bool isFractal = false;
+
+        if (type.substr(0, 7) == "Fractal") {
+            isFractal = true;
+            std::string baseType = type.substr(7);
+
+            if (baseType == "Cube") figure = createCube();
+            else if (baseType == "Tetrahedron") figure = createTetrahedron();
+            else if (baseType == "Octahedron") figure = createOctahedron();
+            else if (baseType == "Icosahedron") figure = createIcosahedron();
+            else if (baseType == "Dodecahedron") figure = createDodecahedron();
+            else if (baseType == "BuckyBall") figure = createBuckyBall();
+            else continue;
         } else {
-            std::cerr << "Onbekend type: " << type << std::endl;
-            continue;
+            if (type == "Cube") figure = createCube();
+            else if (type == "Tetrahedron") figure = createTetrahedron();
+            else if (type == "Octahedron") figure = createOctahedron();
+            else if (type == "Icosahedron") figure = createIcosahedron();
+            else if (type == "Dodecahedron") figure = createDodecahedron();
+            else if (type == "BuckyBall") figure = createBuckyBall();
+            else if (type == "MengerSponge") {
+                    figure = createCube();
+                    isFractal = true;
+            }
+            else if (type == "Sphere") figure = createSphere(configuration[figureName]["n"].as_int_or_die());
+            else if (type == "Cone") figure = createCone(configuration[figureName]["n"].as_int_or_die(), configuration[figureName]["height"].as_double_or_die());
+            else if (type == "Cylinder") figure = createCylinder(configuration[figureName]["n"].as_int_or_die(), configuration[figureName]["height"].as_double_or_die());
+            else if (type == "Torus") figure = createTorus(
+                        configuration[figureName]["r"].as_double_or_die(),
+                        configuration[figureName]["R"].as_double_or_die(),
+                        configuration[figureName]["n"].as_int_or_die(),
+                        configuration[figureName]["m"].as_int_or_die());
+            else continue;
         }
 
         double rotateX = configuration[figureName]["rotateX"].as_double_or_die();
@@ -72,15 +75,48 @@ Figures3D Lichamen::generate3DLichamen(const ini::Configuration &configuration) 
         lineColor.red = colorValues[0];
         lineColor.green = colorValues[1];
         lineColor.blue = colorValues[2];
-
         figure.color = lineColor;
 
-        Matrix eyePointTrans = figure.eyePointTrans(eye);
-        Matrix computedMatrix = figure.computeMatrix(scale,rotateX,rotateY,rotateZ,center,eyePointTrans);
+        if (isFractal) {
+            int nrIterations = configuration[figureName]["nrIterations"].as_int_or_die();
+            Figures3D fractalFigures;
 
-        figure.applyTransformation(computedMatrix);
+            if (type == "MengerSponge") {
+                Fractaal f;
+                f.createMengerSponge(figure, fractalFigures, nrIterations, 3.0);  // vaste schaal 3.0
 
-        figures.push_back(figure);
+                for (Figure& fc : fractalFigures) {
+                    Matrix eyePoint = fc.eyePointTrans(eye);
+                    Matrix final = fc.computeMatrix(scale, rotateX, rotateY, rotateZ, center, eyePoint);
+                    fc.applyTransformation(final);
+                    figures.push_back(fc);
+                }
+
+            }
+            else {
+                double fractalScale = configuration[figureName]["fractalScale"].as_double_or_die();
+                Fractaal fcgenerator;
+                fcgenerator.generateFractal(figure, fractalFigures, nrIterations, fractalScale);
+
+                for (Figure& f : fractalFigures) {
+                    Matrix eyePoint = f.eyePointTrans(eye);
+                    Matrix final = f.computeMatrix(scale, rotateX, rotateY, rotateZ, center, eyePoint);
+                    f.applyTransformation(final);
+                    figures.push_back(f);
+                }
+
+            }
+
+        }
+        else {
+
+            Matrix eyePointTrans = figure.eyePointTrans(eye);
+            Matrix computedMatrix = figure.computeMatrix(scale, rotateX, rotateY, rotateZ, center, eyePointTrans);
+
+            figure.applyTransformation(computedMatrix);
+
+            figures.push_back(figure);
+        }
 
     }
 
@@ -436,3 +472,67 @@ std::vector<Face> Lichamen::triangulatie(const Face &face) {
     }
     return result;
 }
+
+Figure Lichamen::createBuckyBall() {
+
+
+    Figure icosa = createIcosahedron();  // startfiguur
+    Figure bucky;                        // nieuwe figuur die we zullen opbouwen
+     std::map<int, std::vector<int>> hoekpuntToZeshoekpunten;
+    for(const Face& face : icosa.faces){
+
+        int a = face.point_indexes[0];
+        int b = face.point_indexes[1];
+        int c = face.point_indexes[2];
+
+        // driehoek a b cn uit icosahdron halen de driehoek
+        Vector3D A = icosa.points[a];
+        Vector3D B = icosa.points[b];
+        Vector3D C = icosa.points[c];
+
+
+
+        // de 6 hoekpuntne maken van de zeshoek
+        Vector3D AB1 = A + (B - A) / 3;
+        Vector3D AB2 = A + 2 * (B - A) / 3;
+        Vector3D BC1 = B + (C - B) / 3;
+        Vector3D BC2 = B + 2 * (C - B) / 3;
+        Vector3D CA1 = C + (A - C) / 3;
+        Vector3D CA2 = C + 2 * (A - C) / 3;
+
+        // de nieuwe punten van de zeshoek bijhouden in bucky
+
+        int iAB1 = bucky.points.size(); bucky.points.push_back(AB1);
+        int iAB2 = bucky.points.size(); bucky.points.push_back(AB2);
+        int iBC1 = bucky.points.size(); bucky.points.push_back(BC1);
+        int iBC2 = bucky.points.size(); bucky.points.push_back(BC2);
+        int iCA1 = bucky.points.size(); bucky.points.push_back(CA1);
+        int iCA2 = bucky.points.size(); bucky.points.push_back(CA2);
+        // de driheoken die je ook nog moet toevoegen
+
+        // de zeshoek face maken
+        Face zeshoek = {{iAB1, iAB2, iBC1, iBC2, iCA1, iCA2}};
+        bucky.faces.push_back(zeshoek);
+        // Vijfhoekpunten toewijzen per hoekpunt
+
+        hoekpuntToZeshoekpunten[a].push_back(iCA2);
+        hoekpuntToZeshoekpunten[a].push_back(iAB1);
+
+        hoekpuntToZeshoekpunten[b].push_back(iAB2);
+        hoekpuntToZeshoekpunten[b].push_back(iBC1);
+
+        hoekpuntToZeshoekpunten[c].push_back(iBC2);
+        hoekpuntToZeshoekpunten[c].push_back(iCA1);
+
+    }
+
+    // Vijfhoeken toevoegen
+    for (const auto& pair : hoekpuntToZeshoekpunten) {
+        Face vijfhoek;
+        vijfhoek.point_indexes = pair.second;
+        bucky.faces.push_back(vijfhoek);
+    }
+
+    return bucky;
+}
+

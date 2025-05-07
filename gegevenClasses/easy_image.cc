@@ -364,7 +364,7 @@ void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer,
                                      double d,
                                      double dx,
                                      double dy,
-                                     Color color) {
+                                     Color ambientReflection) {
 
 
     // 1) Project the 3D points to 2D screen coordinates
@@ -465,7 +465,7 @@ void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer,
             if (oneOverZ <  zBuffer[y][x]) {
                 // Update Z-buffer and set pixel color
                 zBuffer[y][x] = oneOverZ;
-                (*this)(x, y) = color;
+                (*this)(x, y) = ambientReflection;
             }
         }
 

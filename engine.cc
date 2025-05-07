@@ -12,7 +12,7 @@
 #include "3D-lijntekening/Projection.h"
 
 #include "3D-Lichamen/Lichamen.h"
-
+#include "ComparingPics/ImageComparator.h"
 
 
 using namespace std;
@@ -84,7 +84,14 @@ img::EasyImage generate_image(const ini::Configuration &configuration)
         Lines2D lines = doProjection(figures);
         return drawZBufferedTriangles(figures, lines, size, backgroundColor);
     }
+    if (type == "Wireframe" || type == "ZBufferedWireframe" || type == "ZBuffering") {
+        Figures3D figures;
 
+        // This will now handle both regular and fractal figures
+        Figures3D lichaamsfiguren = Lichamen().generate3DLichamen(configuration);
+        figures.insert(figures.end(), lichaamsfiguren.begin(), lichaamsfiguren.end());
+
+    }
 
     return img::EasyImage(1,1);
 }
@@ -167,7 +174,7 @@ int main(int argc, char const* argv[])
         std::cerr << "Error: insufficient memory" << std::endl;
         retVal = 100;
     }
-//    ImageComparator image_comparator("./");
-//    image_comparator.compare();
+    ImageComparator image_comparator("./");
+    image_comparator.compare();
     return retVal;
 }

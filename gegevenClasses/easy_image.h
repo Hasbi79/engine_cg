@@ -238,7 +238,7 @@ namespace img
 								Color color);
             void draw_zbuf_triag(ZBuffer &zBuffer,
                                        const Vector3D &A, const Vector3D &B, const Vector3D &C,
-                                       double d, double dx, double dy, Color color) ;
+                                       double d, double dx, double dy, Color ambientReflection) ;
 
         private:
 			friend std::istream& operator>>(std::istream& in, EasyImage & image);

@@ -9,6 +9,7 @@
 #include "vector"
 #include "gegevenClasses/easy_image.h"
 #include "gegevenClasses/vector3d.h"
+#include "list"
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -57,7 +58,7 @@ class Figure
 public:
     std::vector<Vector3D> points;
     std::vector<Face> faces;
-    Color color;
+    Color ambientReflection;
 
     Matrix scalefigure(const double scale);
 
@@ -75,8 +76,6 @@ public:
     Matrix eyePointTrans(const Vector3D& eyePoint);
     static void eyePointHelpFunctiontoPolar( const Vector3D &point, double &theta, double &phi, double &r);
 
-    static void applyTransformationToFigures(Figures3D &figures, const Matrix &m);
-
 
 };
 
@@ -89,6 +88,25 @@ public:
 namespace img {
     class EasyImage;
 }
+
+
+
+class Light {
+public:
+    Color ambientLight;
+};
+typedef std::list<Light> Lights3D;
+
+class InfLight : public Light {
+public:
+    Vector3D ldVector; // richting van het licht
+};
+
+class PointLight : public Light {
+public:
+    Vector3D location;   // locatie van de lichtbron
+    double spotAngle;    // optioneel voor spotlights
+};
 
 
 

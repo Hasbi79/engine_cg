@@ -14,6 +14,8 @@
 #include "../gegevenClasses/easy_image.h"
 #include <string>
 #include "vector"
+#include "../Fractalen/Fractaal.h"
+
 
 using namespace std;
 class Lichamen {
@@ -28,7 +30,9 @@ public:
     Figure createCone(const int n, const double h);
     Figure createCylinder(const int n, const double h);
     Figure createTorus(const double r, const double R, const int n, const int m);
+    Figure createBuckyBall();
     std::vector<Face> triangulatie(const Face& face);
+
 
 
 };
