@@ -357,6 +357,7 @@ void img::EasyImage::draw_zbuf_line(ZBuffer &zBuffer,
     }
 }
 
+
 void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer,
                                      const Vector3D &A,
                                      const Vector3D &B,
@@ -364,13 +365,16 @@ void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer,
                                      double d,
                                      double dx,
                                      double dy,
-                                     Color ambientReflection) {
+                                     Color color) {
 
 
     // 1) Project the 3D points to 2D screen coordinates
     Point2D projA{(d * A.x) / -A.z + dx, (d * A.y) / -A.z + dy};
     Point2D projB{(d * B.x) / -B.z + dx, (d * B.y) / -B.z + dy};
     Point2D projC{(d * C.x) / -C.z + dx, (d * C.y) / -C.z + dy};
+
+    // Zorg dat ambientReflection correct geschaald is van [0,1] naar [0,255]
+    // (indien nodig, afhankelijk van hoe deze functie wordt aangeroepen)
 
     // 2) Find the bounding box of the triangle
     // Calculate integer min/max y values with appropriate rounding
@@ -465,13 +469,137 @@ void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer,
             if (oneOverZ <  zBuffer[y][x]) {
                 // Update Z-buffer and set pixel color
                 zBuffer[y][x] = oneOverZ;
-                (*this)(x, y) = ambientReflection;
+                // Zorg dat ambientReflection correct geschaald is van [0,1] naar [0,255] indien nodig
+                (*this)(x, y) = Color(
+                    static_cast<uint8_t>(std::round(color.red)),
+                    static_cast<uint8_t>(std::round(color.green)),
+                    static_cast<uint8_t>(std::round(color.blue))
+                );
             }
         }
 
     }
 
 }
+
+void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer,
+                                     const Vector3D &A,
+                                     const Vector3D &B,
+                                     const Vector3D &C,
+                                     double d,
+                                     double dx,
+                                     double dy,
+                                     img::Color ambientReflection,
+                                     double reflectionCoeff,
+                                     Lights3D& lights) {
+
+    // 1) Project the 3D points to 2D screen coordinates
+    Point2D projA, projB, projC;
+    projA.x = (d*A.x)/(-A.z) + dx;
+    projA.y = (d*A.y)/(-A.z) + dy;
+
+    projB.x = (d*B.x)/(-B.z) + dx;
+    projB.y = (d*B.y)/(-B.z) + dy;
+
+    projC.x = (d*C.x)/(-C.z) + dx;
+    projC.y = (d*C.y)/(-C.z) + dy;
+
+    //G cordinaten berekenen
+    double xG = (projA.x + projB.x + projC.x)/3.0;
+    double yG = (projA.y + projB.y + projC.y)/3.0;
+
+    //1/z waarde bij G berekenen
+    double invZA = 1.0/A.z;
+    double invZB = 1.0/B.z;
+    double invZC = 1.0/C.z;
+    double invZG = (invZA + invZB + invZC)/3.0;
+
+    //voor dit heb ik AI gebruikt want ik was niet zeker hoe ik dat ga moeten doen
+    int minX = std::max(0, static_cast<int>(std::min({projA.x, projB.x, projC.x})));
+    int maxX = std::min(static_cast<int>(get_width()) - 1, static_cast<int>(std::max({projA.x, projB.x, projC.x})));
+    int minY = std::max(0, static_cast<int>(std::min({projA.y, projB.y, projC.y})));
+    int maxY = std::min(static_cast<int>(get_height()) - 1, static_cast<int>(std::max({projA.y, projB.y, projC.y})));
+
+    //calculatie van dzdx en dzdy:
+    //eerst de vector berekenen van A naar B en van A naar C
+    Vector3D AB = B-A;
+    Vector3D AC = C-A;
+
+    //scalaire product zoals in de cursus:
+    Vector3D w;
+    w.x = AB.y*AC.z - AB.z*AC.y;
+    w.y = AB.z*AC.x - AB.x*AC.z;
+    w.z = AB.x*AC.y - AB.y*AC.x;
+
+    //de waarde van k berekenen
+    double k = w.x*A.x + w.y*A.y + w.z*A.z;
+
+    //dzdx en dzdy berekenen
+    double dzdx = w.x/(-d * k);
+    double dzdy = w.y/(-d * k);
+
+    double redComponent = 0.0;
+    double greenComponent = 0.0;
+    double blueComponent = 0.0;
+
+    Vector3D n;
+    n.x = w.x/ sqrt(pow(w.x,2)+ pow(w.y,2)+ pow(w.z,2));
+    n.y = w.y/ sqrt(pow(w.x,2)+ pow(w.y,2)+ pow(w.z,2));
+    n.z = w.z/ sqrt(pow(w.x,2)+ pow(w.y,2)+ pow(w.z,2));
+
+    for (auto light: lights){
+        redComponent += light.ambientLight.red*ambientReflection.red;
+        greenComponent += light.ambientLight.green*ambientReflection.green;
+        blueComponent += light.ambientLight.blue*ambientReflection.blue;
+
+        if (light.ldbool){
+
+            Vector3D l;
+            l.x = -light.ldVector.x*d; l.y = -light.ldVector.y*d;l.z = -light.ldVector.z*d;
+            l.normalise();
+
+
+        }
+    }
+    if(redComponent>255){
+        redComponent=255;
+    }
+    if(greenComponent>255){
+        greenComponent=255;
+    }
+    if(blueComponent>255){
+        blueComponent=255;
+    }
+    Color finalColor = img::Color(redComponent,greenComponent,blueComponent);
+
+    //in dit stukje ben ik problemen tegen gekomen en ik moest AI vragen voor een oplossing of een betere aproach
+    for (int y = minY; y <= maxY; y++) {
+        for (int x = minX; x <= maxX; x++) {
+
+            //De Ai heeft me dit manier gegeven om de berekening te maken. het resultaten hierval waren geldig dus ik heb het op dit gehouden. (is dit plagiaat?)
+            //kijken of (x,y) coridnaat binnen de driehoek ligt
+            double area = 0.5 * ((projB.x - projA.x) * (projC.y - projA.y) - (projB.y - projA.y) * (projC.x - projA.x));
+            double a = 0.5 * ((projB.x - x) * (projC.y - y) - (projB.y - y) * (projC.x - x)) / area;
+            double b = 0.5 * ((projC.x - x) * (projA.y - y) - (projC.y - y) * (projA.x - x)) / area;
+            double c = 1.0 - a - b;
+
+            //als de punt binnen de driehoek zit
+            if (a >= 0 && b >= 0 && c >= 0) {
+                //1/z berkenen
+                double invZ = 1.0001 * invZG + (x - xG) * dzdx + (y - yG) * dzdy;
+
+                //kijken of het gekleurd moet worden of niet volgens de zbuffer.
+                if (invZ < zBuffer[y][x]) {
+                    zBuffer[y][x] = invZ;
+                    (*this)(x, y) = finalColor;
+                }
+            }
+        }
+    }
+}
+
+
+
 
 
 std::ostream& img::operator<<(std::ostream& out, EasyImage const& image)

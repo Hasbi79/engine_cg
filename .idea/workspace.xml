@@ -29,40 +29,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4944a902-7c8e-494a-b8d5-d0e12b7fcaa5" name="Changes" comment="niks">
-      <change afterPath="$PROJECT_DIR$/Fractalen/Fractaal.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Fractalen/Fractaal.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/fructum.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/3D-Lichamen/Lichamen.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/3D-Lichamen/Lichamen.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/3D-Lichamen/Lichamen.h" beforeDir="false" afterPath="$PROJECT_DIR$/3D-Lichamen/Lichamen.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/3D-lijntekening/Projection.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/3D-lijntekening/Projection.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/cache-v2-cf23db7b7576d1eb7efa.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/cmakeFiles-v1-9821cadf739d8e9c7fc0.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/codemodel-v2-054bf6625467d505b85b.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/directory-.-Debug-b7163b08ecdb66786f58.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/index-2025-04-20T11-19-08-0418.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.cmake/api/v1/reply/target-engine-Debug-42ebbfa0fbc1ea007b34.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.ninja_deps" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/.ninja_deps" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/.ninja_log" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/.ninja_log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeCache.txt" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeCache.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/3D-Lichamen/Lichamen.cpp.o" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/3D-Lichamen/Lichamen.cpp.o" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/3D-lijntekening/Projection.cpp.o" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/3D-lijntekening/Projection.cpp.o" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/LSystem2D/LSystem2D.cpp.o" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/LSystem2D/LSystem2D.cpp.o" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/Z-Buffering-lines/Zbuf.cpp.o" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/Z-Buffering-lines/Zbuf.cpp.o" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/dataStructures.cpp.o" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/dataStructures.cpp.o" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/engine.cc.o" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/engine.cc.o" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/gegevenClasses/easy_image.cc.o" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/engine.dir/gegevenClasses/easy_image.cc.o" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/rules.ninja" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/rules.ninja" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/Testing/Temporary/LastTest.log" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/Testing/Temporary/LastTest.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/build.ninja" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/build.ninja" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/engine" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/engine" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Fractalen/Fractaal.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Fractalen/Fractaal.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Fractalen/Fractaal.h" beforeDir="false" afterPath="$PROJECT_DIR$/Fractalen/Fractaal.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Z-Buffering-lines/Zbuf.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Z-Buffering-lines/Zbuf.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Z-Buffering-lines/Zbuf.h" beforeDir="false" afterPath="$PROJECT_DIR$/Z-Buffering-lines/Zbuf.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dataStructures.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/dataStructures.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dataStructures.h" beforeDir="false" afterPath="$PROJECT_DIR$/dataStructures.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/engine.cc" beforeDir="false" afterPath="$PROJECT_DIR$/engine.cc" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/gegevenClasses/easy_image.cc" beforeDir="false" afterPath="$PROJECT_DIR$/gegevenClasses/easy_image.cc" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/gegevenClasses/easy_image.h" beforeDir="false" afterPath="$PROJECT_DIR$/gegevenClasses/easy_image.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes027.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes027.bmp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes121.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/z_buffered_wireframes/z_buffered_wireframes121.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gegevenClasses/vector3d.h" beforeDir="false" afterPath="$PROJECT_DIR$/gegevenClasses/vector3d.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini/line_drawings/line_drawings027.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/ini/line_drawings/line_drawings027.bmp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -92,6 +74,7 @@
     <setting file="file://$PROJECT_DIR$/3D-lijntekening/Projection.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/3D-lijntekening/Projection.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/LSystem2D/LSystem2D.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/dataStructures.cpp" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="ProjectApplicationVersion">
     <option name="ide" value="CLion" />
@@ -150,7 +133,7 @@
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.engine">
-    <configuration name="engine" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" WORKING_DIR="file://$PROJECT_DIR$/ini/line_drawings" PASS_PARENT_ENVS_2="true" PROJECT_NAME="engine" TARGET_NAME="engine" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="engine" RUN_TARGET_NAME="engine">
+    <configuration name="engine" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" WORKING_DIR="file://$PROJECT_DIR$/ini/z_buffering" PASS_PARENT_ENVS_2="true" PROJECT_NAME="engine" TARGET_NAME="engine" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="engine" RUN_TARGET_NAME="engine">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
@@ -238,7 +221,10 @@
       <workItem from="1746357446029" duration="1864000" />
       <workItem from="1746459547161" duration="14227000" />
       <workItem from="1746474537258" duration="47000" />
-      <workItem from="1746523904703" duration="10346000" />
+      <workItem from="1746523904703" duration="22679000" />
+      <workItem from="1746793010451" duration="7565000" />
+      <workItem from="1747056444439" duration="17831000" />
+      <workItem from="1747232140299" duration="1448000" />
     </task>
     <task id="LOCAL-00001" summary="opdelen van driehoek slide 6 done">
       <option name="closed" value="true" />
@@ -248,7 +234,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743030239431</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="niks">
+      <option name="closed" value="true" />
+      <created>1746630845522</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1746630845522</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -263,5 +257,16 @@
     <MESSAGE value="opdelen van driehoek slide 6 done" />
     <MESSAGE value="niks" />
     <option name="LAST_COMMIT_MESSAGE" value="niks" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
+          <url>file://$PROJECT_DIR$/3D-Lichamen/Lichamen.cpp</url>
+          <line>18</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

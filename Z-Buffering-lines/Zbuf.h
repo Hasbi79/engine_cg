@@ -26,9 +26,11 @@ class Zbuf {
 public:
     img::EasyImage drawZBufferedLines(const Lines2D &lines, const double size, Color background);
     bool isBackFace(const Vector3D &A, const Vector3D &B, const Vector3D &C);
+    img::EasyImage drawZBufferedTriangles(Figures3D &figuren, const Lines2D &lines, const double size, Color background, Lights3D &lights);
+    img::EasyImage drawZBufferedLightedTriangles(Figures3D &figuren, const Lines2D &lines, const double &size,Color background, Lights3D &lights);
 
-    img::EasyImage drawZBufferedTriangles(Figures3D &figuren, const Lines2D &lines, const double size, Color background);
-};
+
+    };
 
 
 

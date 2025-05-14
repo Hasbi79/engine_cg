@@ -239,6 +239,7 @@ class Vector3D
                  * \brief Constructs a new Vector3D object that represents the origin.
                  */
                 Vector3D();
+                Vector3D(double x, double y, double z) : x(x), y(y), z(z) {}
 
                 /**
                  * \brief Constructs a new Vector3D object by copying another one.

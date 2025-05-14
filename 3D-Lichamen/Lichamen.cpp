@@ -69,21 +69,25 @@ Figures3D Lichamen::generate3DLichamen(const ini::Configuration &configuration) 
 
         vector<double> centerValues = configuration[figureName]["center"].as_double_tuple_or_die();
         Vector3D center = Vector3D::point(centerValues[0], centerValues[1], centerValues[2]);
-        vector<double> colorValues = configuration[figureName]["color"].as_double_tuple_or_die();
 
-        Color lineColor;
-        lineColor.red = colorValues[0];
-        lineColor.green = colorValues[1];
-        lineColor.blue = colorValues[2];
-        figure.color = lineColor;
-
+        try {
+            vector<double> refl = configuration[figureName]["ambientReflection"].as_double_tuple_or_die();
+            figure.ambientReflection.red = refl[0];
+            figure.ambientReflection.green = refl[1];
+            figure.ambientReflection.blue = refl[2];
+        } catch (...) {
+            vector<double> colorValues = configuration[figureName]["color"].as_double_tuple_or_die();
+            figure.color.red   = colorValues[0];
+            figure.color.green = colorValues[1];
+            figure.color.blue  = colorValues[2];
+        }
         if (isFractal) {
             int nrIterations = configuration[figureName]["nrIterations"].as_int_or_die();
             Figures3D fractalFigures;
 
             if (type == "MengerSponge") {
                 Fractaal f;
-                f.createMengerSponge(figure, fractalFigures, nrIterations, 3.0);  // vaste schaal 3.0
+                f.createMengerSponge(figure, fractalFigures, nrIterations, 3);  // vaste schaal 3.0
 
                 for (Figure& fc : fractalFigures) {
                     Matrix eyePoint = fc.eyePointTrans(eye);
@@ -96,7 +100,7 @@ Figures3D Lichamen::generate3DLichamen(const ini::Configuration &configuration) 
             else {
                 double fractalScale = configuration[figureName]["fractalScale"].as_double_or_die();
                 Fractaal fcgenerator;
-                fcgenerator.generateFractal(figure, fractalFigures, nrIterations, fractalScale);
+                fcgenerator.generateFractalBuckyBall(figure, fractalFigures, nrIterations, fractalScale);
 
                 for (Figure& f : fractalFigures) {
                     Matrix eyePoint = f.eyePointTrans(eye);
@@ -450,6 +454,8 @@ Figure Lichamen::createTorus(const double r, const double R, const int n, const 
     return torus;
 }
 
+
+
 std::vector<Face> Lichamen::triangulatie(const Face &face) {
 
     std::vector<Face> result;
@@ -472,6 +478,9 @@ std::vector<Face> Lichamen::triangulatie(const Face &face) {
     }
     return result;
 }
+
+
+
 
 Figure Lichamen::createBuckyBall() {
 
@@ -528,8 +537,34 @@ Figure Lichamen::createBuckyBall() {
 
     // Vijfhoeken toevoegen
     for (const auto& pair : hoekpuntToZeshoekpunten) {
+        std::vector<int> indices = pair.second;
+
+
+        // Haal de Vector3D-punten op
+        std::vector<Vector3D> punten;
+        for (int idx : indices) {
+            punten.push_back(bucky.points[idx]);
+        }
+
+        // Bereken het middelpunt
+        Vector3D center = Vector3D(0.0, 0.0, 0.0);
+        for (const Vector3D& p : punten) {
+            center = center + p;
+        }
+        center = center / punten.size();
+
+        // Sorteer de punten op hoek rond het middelpunt (projectie op XY-vlak)
+        std::sort(indices.begin(), indices.end(), [&](int i1, int i2) {
+            const Vector3D& p1 = bucky.points[i1];
+            const Vector3D& p2 = bucky.points[i2];
+            double angle1 = atan2(p1.y - center.y, p1.x - center.x);
+            double angle2 = atan2(p2.y - center.y, p2.x - center.x);
+            return angle1 < angle2;
+        });
+
+        // Voeg de correcte, gesorteerde vijfhoek toe
         Face vijfhoek;
-        vijfhoek.point_indexes = pair.second;
+        vijfhoek.point_indexes = indices;
         bucky.faces.push_back(vijfhoek);
     }
 

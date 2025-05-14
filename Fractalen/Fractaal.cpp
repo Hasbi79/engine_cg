@@ -10,36 +10,42 @@
 Fractaal::Fractaal() {}
 
 
+
 void Fractaal::createMengerSponge(Figure &fig, Figures3D &fractal, const int nr_iterations, const double scale) {
-    Figure Sponge;
-    Sponge.points = fig.points;
-    Sponge.faces = fig.faces;
-    Sponge.color = fig.color;
+    fig.MengerSpongeHelper(); // genereer basisgeometrie in fig
+    Matrix scaleM = fig.scalefigure(1.0 / scale);
 
-
-    Matrix scaleM = Sponge.scalefigure(1.0 / scale);
-    fractal.push_back(Sponge);
+    fractal.push_back(fig);
 
     for (int i = 0; i < nr_iterations; i++) {
         Figures3D newFigures;
         for (auto currentFig: fractal) {
             for (int j = 0; j < 20; j++) {
+
                 Figure newFig;
                 newFig.points = currentFig.points;
                 newFig.faces = currentFig.faces;
                 newFig.color = currentFig.color;
+                newFig.ambientReflection = currentFig.ambientReflection;
 
-                Vector3D translatie = currentFig.points[j] - newFig.points[j];
+                newFig.applyTransformationToFigures(newFig, scaleM);
 
-                newFig.applyTransformation( (scaleM));
+                Vector3D vector = currentFig.points[j] - newFig.points[j];
+                Matrix translatieMatrix = currentFig.translatie_matrix(vector);
+
+                newFig.applyTransformation(translatieMatrix);
 
                 newFigures.push_back(newFig);
+
             }
         }
         fractal = newFigures;
     }
 }
-void Fractaal::generateFractal(Figure &fig, Figures3D &fractaal, const int nr_iterations, const double scale) {
+
+
+
+void Fractaal::generateFractalBuckyBall(Figure &fig, Figures3D &fractaal, const int nr_iterations, const double scale) {
 
     Figures3D huidigeLaag;
     huidigeLaag.push_back(fig);  // begin met het originele figuur

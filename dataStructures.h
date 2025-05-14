@@ -7,7 +7,6 @@
 
 
 #include "vector"
-#include "gegevenClasses/easy_image.h"
 #include "gegevenClasses/vector3d.h"
 #include "list"
 
@@ -56,20 +55,29 @@ typedef std::vector<Figure> Figures3D;
 class Figure
 {
 public:
+
+
     std::vector<Vector3D> points;
     std::vector<Face> faces;
+    Color color;
     Color ambientReflection;
+    double reflectionCoefficient = 0.0;
+
+    bool FigureGenerated = false;
 
     Matrix scalefigure(const double scale);
+    void MengerSpongeHelper();
 
     Matrix rotateX(const double angle);
     Matrix rotateY(const double angle);
     Matrix rotateZ(const double angle);
 
+    void trianguleer();
+
     Matrix translatie_matrix( const Vector3D & vector);
 
     void applyTransformation(const Matrix &m);
-
+    void applyTransformationToFigures(Figure &figures, const Matrix &m);
     Matrix computeMatrix(const double scale, const double angleX, const double angleY, const double angleZ,
                                  const Vector3D &vector,Matrix& eyePoint);
 
@@ -90,24 +98,23 @@ namespace img {
 }
 
 
-
-class Light {
+class Light{
 public:
+    //de ambiente licht component
     Color ambientLight;
+    Color diffuseLight;
+    //de richting waarin het
+    //licht schijnt
+    bool ldbool = false;
+    Vector3D ldVector;
+
+    //de locatie van de puntbron
+    bool locbool = false;
+    Vector3D location;
+    //de hoek van een spotlicht
+    double spotAngle;
 };
+
 typedef std::list<Light> Lights3D;
-
-class InfLight : public Light {
-public:
-    Vector3D ldVector; // richting van het licht
-};
-
-class PointLight : public Light {
-public:
-    Vector3D location;   // locatie van de lichtbron
-    double spotAngle;    // optioneel voor spotlights
-};
-
-
 
 #endif //L2D_H

@@ -22,11 +22,11 @@ X: Niet werkend of niet geïmplementeerd
 | 4 | Z-buffering (lijnen)      | x      |
 | 5 | Triangulatie              | x      |
 |   | Z-buffering (driehoeken)  | x      |
-| 6 | 3D fractalen              |        |
-|   | BuckyBall                 |        |
+| 6 | 3D fractalen              | x      |
+|   | BuckyBall                 | x      |
 |   | Mengerspons               |        |
 |   | View Frustum              |        |
-| 7 | Ambient licht             |        |
+| 7 | Ambient licht             | x      |
 |   | Diffuus licht (oneindig)  |        |
 |   | Diffuus licht (puntbron)  |        |
 |   | Speculair licht           |        |
@@ -39,7 +39,6 @@ X: Niet werkend of niet geïmplementeerd
 Geïmplementeerde vorm van texture mapping: ...
 
 ## Gekende problemen 
-...
 ## Niet-gequoteerde functionaliteit
 ...
 

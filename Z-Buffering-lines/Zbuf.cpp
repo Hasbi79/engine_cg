@@ -98,7 +98,6 @@ img::EasyImage drawZBufferedLines(const Lines2D &lines, const double size, Color
 }
 
 
-
 img::EasyImage drawZBufferedTriangles(Figures3D &figuren, const Lines2D &lines, const double size, Color background) {
     double xMin = std::numeric_limits<double>::max();
     double xMax = std::numeric_limits<double>::lowest();
@@ -156,5 +155,76 @@ img::EasyImage drawZBufferedTriangles(Figures3D &figuren, const Lines2D &lines, 
         }
     }
 
+    return image;
+}
+
+
+
+img::EasyImage drawZBufferedLightedTriangles(Figures3D &figuren, const Lines2D &lines, const double &size,Color background, Lights3D &lights) {
+
+    double xMin = std::numeric_limits<double>::max();
+    double xMax = std::numeric_limits<double>::min();
+    double yMin = std::numeric_limits<double>::max();
+    double yMax = std::numeric_limits<double>::min();
+
+    for (const Line2D &line : lines) {
+        xMin = std::min(xMin, std::min(line.p1.x, line.p2.x));
+        xMax = std::max(xMax, std::max(line.p1.x, line.p2.x));
+        yMin = std::min(yMin, std::min(line.p1.y, line.p2.y));
+        yMax = std::max(yMax, std::max(line.p1.y, line.p2.y));
+    }
+
+    double xRange = xMax - xMin;
+    double yRange = yMax - yMin;
+    double maxRange = std::max(xRange, yRange);
+
+    int imageX = static_cast<int>(size * xRange / maxRange);
+    int imageY = static_cast<int>(size * yRange / maxRange);
+    imageX = std::max(imageX, 1);
+    imageY = std::max(imageY, 1);
+
+    img::EasyImage image(imageX, imageY);
+    for (int i = 0; i < image.get_height(); i++) {
+        for (int j = 0; j < image.get_width(); j++) {
+            image(j, i) = img::Color(
+                    background.red * 255,
+                    background.green * 255,
+                    background.blue * 255
+            );
+        }
+    }
+
+    //we initializeren de zBuffer op basis van de lengte en breedte van de image.(in pixels)
+    ZBuffer zBuffer(imageX, imageY);
+
+    double d = 0.95 * imageX / xRange;
+    double dcx = d * (xMin + xMax) / 2;
+    double dcy = d * (yMin + yMax) / 2;
+    double dx = imageX / 2 - dcx;
+    double dy = imageY / 2 - dcy;
+
+
+    for (auto &fi : figuren) {
+        for (auto &face : fi.faces) {
+            Lichamen helper;
+            std::vector<Face> driehoeken = helper.triangulatie(face);
+            for (const auto &tri : driehoeken) {
+                Vector3D A = fi.points[tri.point_indexes[0]];
+                Vector3D B = fi.points[tri.point_indexes[1]];
+                Vector3D C = fi.points[tri.point_indexes[2]];
+
+                image.draw_zbuf_triag(
+                        zBuffer, A, B, C, d, dx, dy,
+                        img::Color(
+                                fi.ambientReflection.red * 255,
+                                fi.ambientReflection.green * 255,
+                                fi.ambientReflection.blue * 255
+                        ),
+                        fi.reflectionCoefficient,
+                        lights
+                );
+            }
+        }
+    }
     return image;
 }

@@ -10,7 +10,7 @@
 class Fractaal {
 public:
     Fractaal();
-    void generateFractal(Figure& fig , Figures3D & fractaal , const int nr_iterations,const double scale);
+    void generateFractalBuckyBall(Figure& fig , Figures3D & fractaal , const int nr_iterations,const double scale);
     void createMengerSponge(Figure &fig, Figures3D &fractal, const int nr_iterations, const double scale);
 
 

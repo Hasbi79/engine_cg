@@ -10,9 +10,10 @@ Figures3D generate3DFigures(const ini::Configuration & configuration) {
     Figures3D figures;
     vector<double> eyeValues = configuration["General"]["eye"].as_double_tuple_or_die();
     Vector3D eye = Vector3D::point(eyeValues[0],eyeValues[1],eyeValues[2]);
-    Figure figure;
     int nrFigures = configuration["General"]["nrFigures"].as_int_or_die();
+
     for (int i = 0; i < nrFigures; i++) {
+        Figure figure;
 
         string figureName = "Figure" + to_string(i);
 
@@ -32,7 +33,7 @@ Figures3D generate3DFigures(const ini::Configuration & configuration) {
         lineColor.green = colorValues[1];
         lineColor.blue = colorValues[2];
 
-        figure.ambientReflection = lineColor;
+        figure.color = lineColor;
         int nrPoints = configuration[figureName]["nrPoints"].as_int_or_die();
         for (int pointIndex = 0; pointIndex < nrPoints; pointIndex++) {
 
@@ -62,11 +63,8 @@ Figures3D generate3DFigures(const ini::Configuration & configuration) {
         figure.applyTransformation(computedMatrix);
 
         figures.push_back(figure);
-
     }
-
     return figures;
-
 }
 
 

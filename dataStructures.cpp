@@ -96,9 +96,9 @@ void Figure::applyTransformation(const Matrix &m) {
     }
 }
 
-void applyTransformationToFigures(Figures3D &figures, const Matrix &m) {
-    for (auto & fig: figures) {
-        fig.applyTransformation(m);
+void Figure::applyTransformationToFigures(Figure &fig, const Matrix &m) {
+    for (auto &p: fig.points){
+        p = p * m;
     }
 }
 
@@ -144,7 +144,22 @@ void Figure::eyePointHelpFunctiontoPolar(const Vector3D &point, double &theta, d
 
 }
 
+void Figure::trianguleer() {
 
+    std::vector<Face> newTFaces;
+    for(auto f: this->faces){
+        for (int i = 0; i<f.point_indexes.size()-3;i++){
+            Face fi;
+            fi.point_indexes.push_back(f.point_indexes[0]);
+            fi.point_indexes.push_back(f.point_indexes[i+1]);
+            fi.point_indexes.push_back(f.point_indexes[i+2]);
+            fi.point_indexes.push_back(f.point_indexes[0]);
+            newTFaces.push_back(fi);
+        }
+    }
+    this->faces.clear();
+    this->faces = newTFaces;
+}
 
 
 // zbuffer init
@@ -167,5 +182,47 @@ ZBuffer::ZBuffer(const int width, const int height) {
     }
 }
 
+
+void Figure::MengerSpongeHelper() {
+
+    Vector3D p1 = Vector3D::point(-1, -1, -1);points.push_back(p1); //A
+    Vector3D p2 = Vector3D::point(0, -1, -1);points.push_back(p2);
+    Vector3D p3 = Vector3D::point(1, -1, -1);points.push_back(p3); //B
+    Vector3D p4 = Vector3D::point(1, 0, -1);points.push_back(p4);
+    Vector3D p5 = Vector3D::point(1, 1, -1);points.push_back(p5); //C
+    Vector3D p6 = Vector3D::point(0, 1, -1);points.push_back(p6);
+    Vector3D p7 = Vector3D::point(-1, 1, -1);points.push_back(p7); //D
+    Vector3D p8 = Vector3D::point(-1, 0, -1);points.push_back(p8);
+
+    Vector3D p9 = Vector3D::point(-1, -1, 0);points.push_back(p9);
+    Vector3D p10 = Vector3D::point(-1, -1, 1);points.push_back(p10); //E
+    Vector3D p11 = Vector3D::point(0, -1, 1);points.push_back(p11);
+    Vector3D p12 = Vector3D::point(1, -1, 1);points.push_back(p12); // F
+    Vector3D p13 = Vector3D::point(1, -1, 0);points.push_back(p13);
+
+    Vector3D p14 = Vector3D::point(-1, 0, 1);points.push_back(p14);
+    Vector3D p15 = Vector3D::point(-1, 1, 1);points.push_back(p15); //H
+    Vector3D p16 = Vector3D::point(0, 1, 1);points.push_back(p16);
+    Vector3D p17 = Vector3D::point(1, 1, 1);points.push_back(p17);//G
+    Vector3D p18 = Vector3D::point(1, 0, 1);points.push_back(p18);
+
+    Vector3D p19 = Vector3D::point(1, 1, 0);points.push_back(p19);
+    Vector3D p20 = Vector3D::point(-1, 1, 0);points.push_back(p20);
+
+    //A,B,C,D
+    Face f1; f1.point_indexes = {6,4,2,0};faces.push_back(f1);
+    //A,E,F,B
+    Face f2; f2.point_indexes = {2,11,9,0};faces.push_back(f2);
+    //E,H,G,F
+    Face f3; f3.point_indexes = {11,16,14,9};faces.push_back(f3);
+    //C,H,E,A
+    Face f4; f4.point_indexes = {0,9,14,6};faces.push_back(f4);
+    //B,F,G,D
+    Face f5; f5.point_indexes = {4,16,11,2};faces.push_back(f5);
+    //C,G,H,D
+    Face f6; f6.point_indexes = {6,14,16,4};faces.push_back(f6);
+
+
+}
 
 

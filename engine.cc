@@ -25,6 +25,7 @@ Lines2D generate2DLines(const ini::Configuration &configuration);
 Figures3D generate3DFigures(const ini::Configuration & configuration);
 img::EasyImage drawZBufferedLines(const Lines2D &lines, const double size, Color background);
 img::EasyImage drawZBufferedTriangles(Figures3D &figuren, const Lines2D &lines, const double size, Color background);
+img::EasyImage drawZBufferedLightedTriangles(Figures3D &figuren, const Lines2D &lines, const double &size,Color background, Lights3D &lights);
 
 
 img::EasyImage generate_image(const ini::Configuration &configuration)
@@ -92,6 +93,35 @@ img::EasyImage generate_image(const ini::Configuration &configuration)
         figures.insert(figures.end(), lichaamsfiguren.begin(), lichaamsfiguren.end());
 
     }
+    Lights3D lights;
+
+    int nrLights = configuration["General"]["nrLights"];
+    for (int i = 0; i < nrLights; ++i) {
+        std::string lightName = "Light" + std::to_string(i);
+        ini::DoubleTuple amb = configuration[lightName]["ambientLight"];
+        Color ambient;
+        ambient.red = amb[0];
+        ambient.green = amb[1];
+        ambient.blue = amb[2];
+
+        Light light;
+        light.ambientLight = ambient;
+        lights.push_back(light);
+    }
+    if(type == "LightedZBuffering"){
+        Figures3D  figures;
+
+        Figures3D lichaamsfiguren = Lichamen().generate3DLichamen(configuration);
+        figures.insert(figures.end(), lichaamsfiguren.begin(), lichaamsfiguren.end());
+
+
+        Figures3D lijntekeningen = generate3DFigures(configuration);
+        figures.insert(figures.end(), lijntekeningen.begin(), lijntekeningen.end());
+
+        Lines2D lines = doProjection(figures);
+        return drawZBufferedLightedTriangles(figures, lines, size, backgroundColor, lights);
+    }
+
 
     return img::EasyImage(1,1);
 }
