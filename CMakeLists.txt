@@ -34,6 +34,8 @@ set(engine_sources
         ComparingPics/ImageComparator.cpp
         Fractalen/Fractaal.cpp
         Fractalen/Fractaal.h
+        LSystem2D/LSystem3D.cpp
+        LSystem2D/LSystem3D.h
 )
 
 ############################################################

@@ -56,11 +56,12 @@ class Figure
 {
 public:
 
-
+    std::vector<std::pair<int, int>> lines;
     std::vector<Vector3D> points;
     std::vector<Face> faces;
     Color color;
     Color ambientReflection;
+    Color diffuseReflection;
     double reflectionCoefficient = 0.0;
 
     bool FigureGenerated = false;
@@ -103,13 +104,14 @@ public:
     //de ambiente licht component
     Color ambientLight;
     Color diffuseLight;
+    bool infinity = false;
     //de richting waarin het
     //licht schijnt
-    bool ldbool = false;
+    bool ldDirectionLight = false;
     Vector3D ldVector;
 
     //de locatie van de puntbron
-    bool locbool = false;
+    bool ldPuntlicht = false;
     Vector3D location;
     //de hoek van een spotlicht
     double spotAngle;

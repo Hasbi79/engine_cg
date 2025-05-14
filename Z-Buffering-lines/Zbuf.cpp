@@ -220,6 +220,11 @@ img::EasyImage drawZBufferedLightedTriangles(Figures3D &figuren, const Lines2D &
                                 fi.ambientReflection.green * 255,
                                 fi.ambientReflection.blue * 255
                         ),
+                        img::Color(
+                                fi.diffuseReflection.red * 255,
+                                fi.diffuseReflection.green * 255,
+                                fi.diffuseReflection.blue * 255
+                                ),
                         fi.reflectionCoefficient,
                         lights
                 );

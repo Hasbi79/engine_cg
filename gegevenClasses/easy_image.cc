@@ -482,16 +482,10 @@ void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer,
 
 }
 
-void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer,
-                                     const Vector3D &A,
-                                     const Vector3D &B,
-                                     const Vector3D &C,
-                                     double d,
-                                     double dx,
-                                     double dy,
-                                     img::Color ambientReflection,
-                                     double reflectionCoeff,
-                                     Lights3D& lights) {
+void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer, const Vector3D &A, const Vector3D &B, const Vector3D &C,
+                                     double d, double dx, double dy, img::Color ambientReflection,
+                                     img::Color diffuseReflection, double reflectionCoeff, Lights3D &lights) {
+
 
     // 1) Project the 3D points to 2D screen coordinates
     Point2D projA, projB, projC;
@@ -522,14 +516,10 @@ void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer,
 
     //calculatie van dzdx en dzdy:
     //eerst de vector berekenen van A naar B en van A naar C
-    Vector3D AB = B-A;
-    Vector3D AC = C-A;
-
-    //scalaire product zoals in de cursus:
-    Vector3D w;
-    w.x = AB.y*AC.z - AB.z*AC.y;
-    w.y = AB.z*AC.x - AB.x*AC.z;
-    w.z = AB.x*AC.y - AB.y*AC.x;
+    Vector3D AB = B - A;
+    Vector3D AC = C - A;
+    Vector3D w = Vector3D::cross(AB, AC);  // gebruikt jouw versie correct
+    w.normalise();
 
     //de waarde van k berekenen
     double k = w.x*A.x + w.y*A.y + w.z*A.z;
@@ -542,34 +532,32 @@ void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer,
     double greenComponent = 0.0;
     double blueComponent = 0.0;
 
-    Vector3D n;
-    n.x = w.x/ sqrt(pow(w.x,2)+ pow(w.y,2)+ pow(w.z,2));
-    n.y = w.y/ sqrt(pow(w.x,2)+ pow(w.y,2)+ pow(w.z,2));
-    n.z = w.z/ sqrt(pow(w.x,2)+ pow(w.y,2)+ pow(w.z,2));
+    w.normalise();
+    Vector3D n = w;
 
     for (auto light: lights){
         redComponent += light.ambientLight.red*ambientReflection.red;
         greenComponent += light.ambientLight.green*ambientReflection.green;
         blueComponent += light.ambientLight.blue*ambientReflection.blue;
 
-        if (light.ldbool){
+        if (light.ldPuntlicht){
 
-            Vector3D l;
-            l.x = -light.ldVector.x*d; l.y = -light.ldVector.y*d;l.z = -light.ldVector.z*d;
-            l.normalise();
+            Vector3D l = light.ldVector;
+            // cosinus alpha
+            double cosa = l.x * n.x + l.y * n.y + l.z * n.z;
 
+
+            if (cosa>0) {
+                redComponent += (light.diffuseLight.red * diffuseReflection.red) * cosa;
+                greenComponent += (light.diffuseLight.green * diffuseReflection.green) * cosa;
+                blueComponent += (light.diffuseLight.blue * diffuseReflection.blue) * cosa;
+            }
 
         }
     }
-    if(redComponent>255){
-        redComponent=255;
-    }
-    if(greenComponent>255){
-        greenComponent=255;
-    }
-    if(blueComponent>255){
-        blueComponent=255;
-    }
+    redComponent   = std::min(redComponent, 255.0);
+    greenComponent = std::min(greenComponent, 255.0);
+    blueComponent  = std::min(blueComponent, 255.0);
     Color finalColor = img::Color(redComponent,greenComponent,blueComponent);
 
     //in dit stukje ben ik problemen tegen gekomen en ik moest AI vragen voor een oplossing of een betere aproach

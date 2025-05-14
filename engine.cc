@@ -14,8 +14,8 @@
 #include "3D-Lichamen/Lichamen.h"
 #include "ComparingPics/ImageComparator.h"
 
-
 using namespace std;
+
 
 
 
@@ -26,8 +26,57 @@ Figures3D generate3DFigures(const ini::Configuration & configuration);
 img::EasyImage drawZBufferedLines(const Lines2D &lines, const double size, Color background);
 img::EasyImage drawZBufferedTriangles(Figures3D &figuren, const Lines2D &lines, const double size, Color background);
 img::EasyImage drawZBufferedLightedTriangles(Figures3D &figuren, const Lines2D &lines, const double &size,Color background, Lights3D &lights);
+img::EasyImage L3Dsystemen(const ini::Configuration &configuration, bool Z = false) {
+    // Stap 1: Configuratie lezen
+    std::string inputfile = configuration["Figure0"]["inputfile"].as_string_or_die();
+    std::vector<double> backColor = configuration["General"]["backgroundcolor"].as_double_tuple_or_die();
+    std::vector<double> lineColor = configuration["Figure0"]["color"].as_double_tuple_or_die();
+    int size = configuration["General"]["size"].as_int_or_die();
+    std::vector<double> eyeValues = configuration["General"]["eye"].as_double_tuple_or_die();
+    Vector3D eye = Vector3D::point(eyeValues[0], eyeValues[1], eyeValues[2]);
 
+    Color background = {backColor[0], backColor[1], backColor[2]};
+    Color line = {lineColor[0], lineColor[1], lineColor[2]};
 
+    double scale = configuration["Figure0"]["scale"].as_double_or_die();
+    double rotateX = configuration["Figure0"]["rotateX"].as_double_or_die();
+    double rotateY = configuration["Figure0"]["rotateY"].as_double_or_die();
+    double rotateZ = configuration["Figure0"]["rotateZ"].as_double_or_die();
+    std::vector<double> centerValues = configuration["Figure0"]["center"].as_double_tuple_or_die();
+    Vector3D center = Vector3D::point(centerValues[0], centerValues[1], centerValues[2]);
+
+    // Stap 2: L-system inlezen
+    LParser::LSystem3D lsystem;
+    std::ifstream input_stream(inputfile);
+    if (!input_stream.is_open()) throw std::runtime_error("Kon L3D-bestand niet openen");
+    input_stream >> lsystem;
+
+    // Stap 3: Turtle-punten genereren en omzetten
+    std::vector<LSystem3D::L3DPoint> turtlePoints = LSystem3D::generatePoints(lsystem);
+    std::vector<Vector3D> points3D = LSystem3D::extractPositions(turtlePoints);
+
+    Figure fig;
+    fig.points = points3D;
+    fig.color = line;
+
+    Matrix eyeMatrix = fig.eyePointTrans(eye);
+    Matrix transform = fig.computeMatrix(scale, rotateX, rotateY, rotateZ, center, eyeMatrix);
+    fig.applyTransformation(transform);
+
+    // Stap 4: Projectie naar 2D
+    std::vector<Point2D> projected;
+    for (const auto &p : fig.points)
+        projected.push_back(doProjection(p, 1));
+
+    // Stap 5: Lijnen bouwen (met startNewLine logica)
+    Lines2D lines = LSystem3D::convertTo2DLines(turtlePoints, projected, line);
+
+    // Stap 6: Teken en return
+    if (!Z)
+        return draw2DLines(lines, size, background);
+    else
+        return drawZBufferedLines(lines, size, background);
+}
 img::EasyImage generate_image(const ini::Configuration &configuration)
 {
     int size = configuration ["General"]["size"];
@@ -45,20 +94,27 @@ img::EasyImage generate_image(const ini::Configuration &configuration)
         return draw2DLines(lines, size, backgroundColor);
     }
     else if (type == "Wireframe") {
-        // Combineer 3D Lichamen + Lijntekeningen
         Figures3D figures;
 
-        // Voeg lichamen toe indien het type bekend is
-        Figures3D lichaamsfiguren = Lichamen().generate3DLichamen(configuration);
-        figures.insert(figures.end(), lichaamsfiguren.begin(), lichaamsfiguren.end());
+        int nrFigures = configuration["General"]["nrFigures"].as_int_or_die();
 
-        // Voeg lijntekeningen toe indien figuren zonder type voorkomen
+        for (int i = 0; i < nrFigures; ++i) {
+            std::string figName = "Figure" + std::to_string(i);
+            std::string figType = configuration[figName]["type"].as_string_or_die();
+
+            if (figType == "3DLSystem") {
+                return L3Dsystemen(configuration, false);  // eventueel true voor Z-buffer
+            }
+        }
+
+        // Geen 3DLSystem → gewoon verder
+        Figures3D lichaamsfiguren = Lichamen().generate3DLichamen(configuration);
         Figures3D lijntekeningen = generate3DFigures(configuration);
+        figures.insert(figures.end(), lichaamsfiguren.begin(), lichaamsfiguren.end());
         figures.insert(figures.end(), lijntekeningen.begin(), lijntekeningen.end());
 
         Lines2D lines = doProjection(figures);
         return draw2DLines(lines, size, backgroundColor);
-
     }
     if (type == "ZBufferedWireframe") {
         Figures3D figures;
@@ -95,18 +151,51 @@ img::EasyImage generate_image(const ini::Configuration &configuration)
     }
     Lights3D lights;
 
-    int nrLights = configuration["General"]["nrLights"];
-    for (int i = 0; i < nrLights; ++i) {
-        std::string lightName = "Light" + std::to_string(i);
-        ini::DoubleTuple amb = configuration[lightName]["ambientLight"];
-        Color ambient;
-        ambient.red = amb[0];
-        ambient.green = amb[1];
-        ambient.blue = amb[2];
+    if (configuration["General"]["nrLights"].exists()) {
+        int nrLights = configuration["General"]["nrLights"].as_int_or_die();
 
-        Light light;
-        light.ambientLight = ambient;
-        lights.push_back(light);
+        // Lees kijkpunt voor eye-transformatie van richting
+        vector<double> eyeValues = configuration["General"]["eye"].as_double_tuple_or_die();
+        Vector3D eye = Vector3D::point(eyeValues[0], eyeValues[1], eyeValues[2]);
+
+        for (int i = 0; i < nrLights; ++i) {
+            std::string lightName = "Light" + std::to_string(i);
+            Light light;
+
+            // Probeer directioneel of puntlicht
+            if (configuration[lightName]["infinity"].exists()) {
+                bool isInfinite = configuration[lightName]["infinity"].as_bool_or_die();
+
+                if (isInfinite) {
+                    vector<double> dir = configuration[lightName]["direction"].as_double_tuple_or_die();
+                    Vector3D l = Vector3D::vector(dir[0], dir[1], dir[2]);
+                    l.normalise();
+                    l = -l;
+
+                    light.ldVector = l;
+                    light.ldDirectionLight = true;
+
+                } else {
+                    // Puntlicht (nog niet ondersteund, maar voorbereiden)
+                    vector<double> location = configuration[lightName]["location"].as_double_tuple_or_die();
+                    light.location = {location[0], location[1], location[2]};
+                    light.ldPuntlicht = true;
+                }
+            }
+
+            // Ambient light (altijd aanwezig of vereist)
+            vector<double> amb = configuration[lightName]["ambientLight"].as_double_tuple_or_die();
+            light.ambientLight = {amb[0], amb[1], amb[2]};
+
+            // Diffuse light (optioneel)
+            if (configuration[lightName]["diffuseLight"].exists()) {
+                vector<double> diff = configuration[lightName]["diffuseLight"].as_double_tuple_or_die();
+                light.diffuseLight = {diff[0], diff[1], diff[2]};
+            }
+
+            // Voeg licht toe aan lijst
+            lights.push_back(light);
+        }
     }
     if(type == "LightedZBuffering"){
         Figures3D  figures;

@@ -15,6 +15,8 @@
 #include <string>
 #include "vector"
 #include "../Fractalen/Fractaal.h"
+#include "../gegevenClasses/l_parser.h"
+#include "../LSystem2D/LSystem3D.h"
 
 
 using namespace std;

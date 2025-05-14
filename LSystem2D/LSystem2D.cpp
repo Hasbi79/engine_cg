@@ -148,5 +148,3 @@ img::EasyImage draw2DLines(const Lines2D & lines,  int size, const Color& backgr
 
     return image;
 }
-
-

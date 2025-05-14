@@ -81,6 +81,16 @@ Figures3D Lichamen::generate3DLichamen(const ini::Configuration &configuration) 
             figure.color.green = colorValues[1];
             figure.color.blue  = colorValues[2];
         }
+        try {
+            vector<double> refl = configuration[figureName]["diffuseReflection"].as_double_tuple_or_die();
+            figure.diffuseReflection.red   = refl[0];
+            figure.diffuseReflection.green = refl[1];
+            figure.diffuseReflection.blue  = refl[2];
+        } catch (...) {
+            // Geen diffuseReflection opgegeven → laat standaard op (0,0,0) of gebruik ambient als fallback
+            figure.diffuseReflection = figure.ambientReflection; // optioneel
+        }
+
         if (isFractal) {
             int nrIterations = configuration[figureName]["nrIterations"].as_int_or_die();
             Figures3D fractalFigures;

@@ -24,11 +24,11 @@ X: Niet werkend of niet geïmplementeerd
 |   | Z-buffering (driehoeken)  | x      |
 | 6 | 3D fractalen              | x      |
 |   | BuckyBall                 | x      |
-|   | Mengerspons               |        |
+|   | Mengerspons               | x      |
 |   | View Frustum              |        |
 | 7 | Ambient licht             | x      |
-|   | Diffuus licht (oneindig)  |        |
-|   | Diffuus licht (puntbron)  |        |
+|   | Diffuus licht (oneindig)  | x      |
+|   | Diffuus licht (puntbron)  | x      |
 |   | Speculair licht           |        |
 | 8 | Schaduw                   |        |
 |   | Texture mapping           |        |
@@ -39,6 +39,8 @@ X: Niet werkend of niet geïmplementeerd
 Geïmplementeerde vorm van texture mapping: ...
 
 ## Gekende problemen 
+mengerspons toont niet volledige images mist soms delen.
+difuus licht (oneindig) is niet volledig correct 
 ## Niet-gequoteerde functionaliteit
 ...
 
