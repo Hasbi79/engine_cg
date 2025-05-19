@@ -540,21 +540,37 @@ void img::EasyImage::draw_zbuf_triag(ZBuffer &zBuffer, const Vector3D &A, const 
         greenComponent += light.ambientLight.green*ambientReflection.green;
         blueComponent += light.ambientLight.blue*ambientReflection.blue;
 
-        if (light.ldPuntlicht){
+        if (light.ldDirectionLight){
+            Vector3D l;
+            l.x = -light.ldVector.x * d;
+            l.y = -light.ldVector.y * d;
+            l.z = -light.ldVector.z * d;
+            l.normalise();
+            double cosa = l.dot(n);
 
-            Vector3D l = light.ldVector;
-            // cosinus alpha
-            double cosa = l.x * n.x + l.y * n.y + l.z * n.z;
-
-
-            if (cosa>0) {
-                redComponent += (light.diffuseLight.red * diffuseReflection.red) * cosa;
+            if (cosa > 0) {
+                redComponent   += (light.diffuseLight.red   * diffuseReflection.red)   * cosa;
                 greenComponent += (light.diffuseLight.green * diffuseReflection.green) * cosa;
-                blueComponent += (light.diffuseLight.blue * diffuseReflection.blue) * cosa;
+                blueComponent  += (light.diffuseLight.blue  * diffuseReflection.blue)  * cosa;
+            }
+        }
+
+        if (light.ldPuntlicht){
+            Vector3D G = (A + B + C) / 3.0;
+            Vector3D l = light.location - G;
+            l.normalise();
+
+            double cosa = l.dot(n);
+
+            if (cosa > 0) {
+                redComponent   += (light.diffuseLight.red   * diffuseReflection.red)   * cosa;
+                greenComponent += (light.diffuseLight.green * diffuseReflection.green) * cosa;
+                blueComponent  += (light.diffuseLight.blue  * diffuseReflection.blue)  * cosa;
             }
 
         }
     }
+
     redComponent   = std::min(redComponent, 255.0);
     greenComponent = std::min(greenComponent, 255.0);
     blueComponent  = std::min(blueComponent, 255.0);

@@ -77,6 +77,8 @@ img::EasyImage L3Dsystemen(const ini::Configuration &configuration, bool Z = fal
     else
         return drawZBufferedLines(lines, size, background);
 }
+
+
 img::EasyImage generate_image(const ini::Configuration &configuration)
 {
     int size = configuration ["General"]["size"];
@@ -168,13 +170,15 @@ img::EasyImage generate_image(const ini::Configuration &configuration)
 
                 if (isInfinite) {
                     vector<double> dir = configuration[lightName]["direction"].as_double_tuple_or_die();
-                    Vector3D l = Vector3D::vector(dir[0], dir[1], dir[2]);
-                    l.normalise();
-                    l = -l;
+                    Vector3D li = Vector3D::vector(dir[0], dir[1], dir[2]);
+                    Figure lightSource;
+                    lightSource.points.push_back(li);
 
-                    light.ldVector = l;
+                    Matrix eyeMatrix = lightSource.eyePointTrans(eye);
+                    lightSource.applyTransformation(eyeMatrix);
+
+                    light.ldVector = lightSource.points[0];
                     light.ldDirectionLight = true;
-
                 } else {
                     // Puntlicht (nog niet ondersteund, maar voorbereiden)
                     vector<double> location = configuration[lightName]["location"].as_double_tuple_or_die();
